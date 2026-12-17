@@ -222,19 +222,6 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* Homepage banner 2 */}
-      <section className="w-full">
-        <Image
-          src="/images/flower-drawing/home/homepagebanner2.webp"
-          alt="flower drawing easy and beautiful"
-          title="flower drawing simple"
-          width={1774}
-          height={887}
-          className="h-auto w-full"
-          sizes="100vw"
-        />
-      </section>
-
       {/* 3. Explore Easy Flower Drawing Tutorial */}
       <Section id="explore-easy-flower-drawing-tutorial" tone="sky">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">

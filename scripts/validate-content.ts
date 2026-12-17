@@ -168,7 +168,7 @@ async function validateHomepage() {
     pageSource.includes('href="/tools/draw-along/"'),
     "Homepage Draw Along category card links to /tools/draw-along/",
   );
-  assert(pageSource.includes("homepagebanner2.webp"), "Homepage includes homepagebanner2.webp");
+  assert(!pageSource.includes("homepagebanner2.webp"), "Homepage does not include removed homepagebanner2.webp");
 
   const homepageTutorialLinks: [string, string][] = [
     ["rose drawing", "/flower-drawing/rose-drawing/"],
@@ -192,11 +192,6 @@ async function validateHomepage() {
     pageSource.includes('alt="easy flower drawing"') &&
       pageSource.includes('title="simple flower drawing"'),
     "Homepage banner 1 / hero image SEO is exact",
-  );
-  assert(
-    pageSource.includes('alt="flower drawing easy and beautiful"') &&
-      pageSource.includes('title="flower drawing simple"'),
-    "Homepage banner 2 image SEO is exact",
   );
   assert(
     pageSource.includes('alt="flower drawing"') &&
