@@ -14,7 +14,7 @@ export interface AffiliateProduct {
   benefit: string;
   price?: string;
   rating?: string;
-  image: string;
+  image?: string;
 }
 
 export const affiliateUrl = (asin: string) =>
@@ -182,21 +182,70 @@ export const PRODUCTS: Record<string, AffiliateProduct> = {
     price: "$16.97",
     rating: "4.7 (12,065 ratings)",
   },
+  // Materials-list picks (no card image; linked from the materials list).
+  graphiteSet: {
+    id: "graphiteSet",
+    name: "Faber-Castell Graphite Sketch Pencil Set, 6 Pencils",
+    asin: "B00OQJYNW2",
+    benefit: "2H to 6B grades for light guides, outlines and shading.",
+  },
+  micronPens: {
+    id: "micronPens",
+    name: "Sakura Pigma Micron Fineliner Pens, 8 Pack",
+    asin: "B004QHI43S",
+    benefit: "Archival black ink for clean final outlines that never smudge.",
+    price: "$15.85",
+  },
+  eraser: {
+    id: "eraser",
+    name: "Pentel Hi-Polymer Block Eraser, Pack of 4",
+    asin: "B01G5R9RIC",
+    benefit: "Lifts pencil cleanly without tearing the page.",
+    price: "$4.04",
+    rating: "4.7 stars",
+  },
+  sharpener: {
+    id: "sharpener",
+    name: "X-ACTO KS Manual Pencil Sharpener",
+    asin: "B00006IEDY",
+    benefit: "The classic classroom sharpener, a perfect point every time.",
+    price: "$17.27",
+    rating: "4.5 (29,558 ratings)",
+  },
 };
 
-// Homepage "Shop This" picks.
-export const HOME_PRODUCTS = [
+// Homepage placements, like drawinging.com: a Shop This section after the
+// step-by-step guide, another after the worksheets, a sticky sidebar rail
+// beside the tutorial collection, and a final section before the closing
+// CTA. Together they use the full 18-product imaged pool exactly once.
+export const HOME_SHOP_POPULAR = [
   PRODUCTS.caliartKit,
   PRODUCTS.castle72,
   PRODUCTS.artCase,
   PRODUCTS.prismacolor,
-  PRODUCTS.watercolor,
+  PRODUCTS.drawBook,
+];
+export const HOME_SHOP_MIDDLE = [
+  PRODUCTS.dluckySet,
+  PRODUCTS.ohuhuMarkers,
+  PRODUCTS.crayons,
+  PRODUCTS.workbook,
+  PRODUCTS.lightPad,
+];
+export const HOME_SHOP_SIDEBAR = [PRODUCTS.prinaKit, PRODUCTS.castle100];
+export const HOME_SHOP_FOOTER = [
   PRODUCTS.sketchbook,
+  PRODUCTS.fuxiSketchbook,
+  PRODUCTS.tonedPad,
+  PRODUCTS.crayolaTwistables,
+  PRODUCTS.crayola100,
+  PRODUCTS.watercolor,
 ];
 
-// Tutorial rotation: rotate the 18-product pool by a slug hash so different
-// tutorials show different products, then slice it into disjoint sections
-// (after materials 6, after the steps 3). No product repeats on a page.
+// Tutorial rotation, like drawinging.com: rotate the 18-product pool by a
+// slug hash so different tutorials show different products, then slice it
+// into disjoint placements (Shop This before the steps 6, mid-steps 6,
+// sticky sidebar beside the steps 3, after the steps 3). No repeats.
 const ROTATION_POOL = [
   PRODUCTS.caliartKit,
   PRODUCTS.crayons,
@@ -219,8 +268,11 @@ const ROTATION_POOL = [
 ];
 
 export interface TutorialProductSections {
-  materials: AffiliateProduct[];
+  top: AffiliateProduct[];
+  midStep: AffiliateProduct[];
+  sidebar: AffiliateProduct[];
   afterSteps: AffiliateProduct[];
+  shownIds: Set<string>;
 }
 
 export function productsForTutorial(slug: string): TutorialProductSections {
@@ -231,7 +283,31 @@ export function productsForTutorial(slug: string): TutorialProductSections {
   const offset = hash % ROTATION_POOL.length;
   const rotated = [...ROTATION_POOL.slice(offset), ...ROTATION_POOL.slice(0, offset)];
   return {
-    materials: rotated.slice(0, 6),
-    afterSteps: rotated.slice(6, 9),
+    top: rotated.slice(0, 6),
+    midStep: rotated.slice(6, 12),
+    sidebar: rotated.slice(12, 15),
+    afterSteps: rotated.slice(15, 18),
+    shownIds: new Set(rotated.map((p) => p.id)),
   };
+}
+
+// Match a materials-list item to a product, if one fits. Products already
+// shown in a card placement on the same page are skipped so nothing repeats.
+export function productForMaterial(
+  item: string,
+  shownIds?: Set<string>,
+): AffiliateProduct | undefined {
+  const text = item.toLowerCase();
+  let product: AffiliateProduct | undefined;
+  if (text.includes("sharpener")) product = PRODUCTS.sharpener;
+  else if (text.includes("eraser")) product = PRODUCTS.eraser;
+  else if (text.includes("fineliner") || text.includes("marker") || /\bpen\b/.test(text))
+    product = PRODUCTS.micronPens;
+  else if (text.includes("colored pencil") || text.includes("coloured") || text.includes("crayon"))
+    product = PRODUCTS.crayolaTwistables;
+  else if (text.includes("pencil")) product = PRODUCTS.graphiteSet;
+  else if (text.includes("paper") || text.includes("sketchbook") || text.includes("pad"))
+    product = PRODUCTS.sketchbook;
+  if (product && shownIds?.has(product.id)) return undefined;
+  return product;
 }
