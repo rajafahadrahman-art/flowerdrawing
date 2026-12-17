@@ -53,21 +53,22 @@ export function ShopThisSlider({
 
   const cardBasis =
     variant === "mid"
-      ? "flex-[0_0_82%] sm:flex-[0_0_calc((100%-1.5rem)/2)]"
-      : "flex-[0_0_82%] sm:flex-[0_0_calc((100%-1.5rem)/2)] lg:flex-[0_0_calc((100%-3rem)/3)]";
+      ? "flex-[0_0_68%] sm:flex-[0_0_calc((100%-2rem)/3)]"
+      : "flex-[0_0_68%] sm:flex-[0_0_calc((100%-2rem)/3)] lg:flex-[0_0_calc((100%-3rem)/4)]";
 
   const arrowClass =
-    "absolute top-[38%] z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white text-ink shadow-[var(--shadow-card)] transition hover:-translate-y-[calc(50%+2px)] hover:shadow-[var(--shadow-card-hover)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:-translate-y-1/2";
+    "flex h-11 w-11 shrink-0 items-center justify-center self-center rounded-full border border-border bg-white text-ink shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0";
 
   return (
-    <div className="relative min-w-0">
+    <div className="min-w-0">
+      <div className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-3 sm:gap-4">
       <button
         type="button"
         aria-label="Previous products"
         aria-controls={trackId}
         disabled={page <= 0}
         onClick={() => scrollToPage(page - 1)}
-        className={`${arrowClass} left-1 sm:left-2`}
+        className={arrowClass}
       >
         <svg
           aria-hidden="true"
@@ -87,14 +88,14 @@ export function ShopThisSlider({
         ref={trackRef}
         id={trackId}
         onScroll={() => requestAnimationFrame(update)}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto px-1 pb-4 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {products.map((product, index) => (
           <div
             key={product.id}
             className={`min-w-0 shrink-0 snap-start ${cardBasis}`}
           >
-            <ProductCard product={product} index={index} />
+            <ProductCard product={product} index={index} slider />
           </div>
         ))}
       </div>
@@ -105,7 +106,7 @@ export function ShopThisSlider({
         aria-controls={trackId}
         disabled={page >= pageCount - 1}
         onClick={() => scrollToPage(page + 1)}
-        className={`${arrowClass} right-1 sm:right-2`}
+        className={arrowClass}
       >
         <svg
           aria-hidden="true"
@@ -120,6 +121,7 @@ export function ShopThisSlider({
           <path d="m9.5 5.5 6 6.5-6 6.5" />
         </svg>
       </button>
+      </div>
 
       {pageCount > 1 ? (
         <div
@@ -137,10 +139,10 @@ export function ShopThisSlider({
             >
               <span
                 aria-hidden="true"
-                className={`block rounded-full transition-all ${
+                className={`block h-2.5 w-2.5 rounded-full transition-colors ${
                   index === page
-                    ? "h-2.5 w-6 bg-coral"
-                    : "h-2.5 w-2.5 bg-border hover:bg-muted"
+                    ? "bg-coral-dark"
+                    : "bg-[#d9c8a9] hover:bg-muted"
                 }`}
               />
             </button>

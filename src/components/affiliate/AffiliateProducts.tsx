@@ -64,10 +64,12 @@ export function AffiliateProducts({
   if (variant === "mid") {
     return (
       <div aria-label={heading}>
-        <p className="eyebrow">Shop This</p>
-        <h2 className="heading-section mt-2">{heading}</h2>
-        {intro ? <p className="mt-3 text-muted">{intro}</p> : null}
-        <div className="mt-6">
+        <div className="pl-14 sm:pl-16">
+          <p className="eyebrow">Shop This</p>
+          <h2 className="heading-section mt-1 text-[1.7rem] leading-tight">{heading}</h2>
+          {intro ? <p className="mt-2 text-muted">{intro}</p> : null}
+        </div>
+        <div className="mt-4">
           <ShopThisSlider products={products} variant="mid" />
         </div>
         <Disclosure />
@@ -77,10 +79,12 @@ export function AffiliateProducts({
 
   return (
     <Section id={id} tone={tone}>
-      <div className="mx-auto mb-8 max-w-[760px] text-center">
+      <div className="mb-4 max-w-[760px] pl-14 sm:pl-16">
         <p className="eyebrow">Shop This</p>
-        <h2 className="heading-section toc-target mt-2">{heading}</h2>
-        {intro ? <p className="mt-4 text-muted">{intro}</p> : null}
+        <h2 className="heading-section toc-target mt-1 text-[1.7rem] leading-tight">
+          {heading}
+        </h2>
+        {intro ? <p className="mt-2 text-muted">{intro}</p> : null}
       </div>
 
       <ShopThisSlider products={products} variant="section" />
