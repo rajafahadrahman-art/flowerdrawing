@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { AffiliateProducts } from "@/components/affiliate/AffiliateProducts";
 import { DrawAlongHomeClient } from "@/components/draw-along/DrawAlongHomeClient";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { HOME_SHOP_POPULAR } from "@/lib/affiliate-products";
 import { getAllDrawAlongTutorials } from "@/lib/draw-along/get-draw-along";
 import { buildBreadcrumbJsonLd, buildWebPageJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -71,6 +73,13 @@ export default async function DrawAlongPage() {
           <DrawAlongHomeClient tutorials={tutorials} />
         </div>
       </div>
+
+      <AffiliateProducts
+        products={HOME_SHOP_POPULAR}
+        heading="Shop Flower Drawing Supplies"
+        intro="Pencils, colours, sketchbooks and kits to draw along with on paper."
+        tone="yellow"
+      />
     </>
   );
 }

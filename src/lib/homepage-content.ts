@@ -150,6 +150,10 @@ export const homepageTocItems = [
     label: "How to Draw a Flower Step by Step",
   },
   {
+    id: "shop-flower-drawing-supplies",
+    label: "Shop Flower Drawing Supplies",
+  },
+  {
     id: "simple-flower-drawing-ideas-to-practice",
     label: "Simple Flower Drawing Ideas to Practice",
   },

@@ -4,6 +4,14 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Affiliate product images are served from our sister site, drawinging.com.
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "drawinging.com",
+        pathname: "/images/affiliate/**",
+      },
+    ],
   },
   async redirects() {
     return [

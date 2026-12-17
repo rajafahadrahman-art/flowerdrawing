@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { AffiliateProducts } from "@/components/affiliate/AffiliateProducts";
 import { DrawAlongLauncher } from "@/components/draw-along/DrawAlongLauncher";
 import { ColoredPencils } from "@/components/decorations/ColoredPencils";
 import { CrayonCluster } from "@/components/decorations/CrayonCluster";
@@ -18,6 +19,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
 import { WorksheetActions } from "@/components/worksheets/WorksheetActions";
+import {
+  HOME_SHOP_FOOTER,
+  HOME_SHOP_MIDDLE,
+  HOME_SHOP_POPULAR,
+  HOME_SHOP_SIDEBAR,
+} from "@/lib/affiliate-products";
 import { FLOWER_DRAWING_SLUG } from "@/lib/draw-along/types";
 import { getFlowerDrawingTutorial } from "@/lib/draw-along/get-draw-along";
 import {
@@ -335,6 +342,15 @@ export default async function HomePage() {
         </div>
       </Section>
 
+      {/* Shop This: after the step-by-step guide, like drawinging.com */}
+      <AffiliateProducts
+        id="shop-flower-drawing-supplies"
+        products={HOME_SHOP_POPULAR}
+        heading="Shop Flower Drawing Supplies"
+        intro="Pencils, colours, sketchbooks and kits that pair well with these flower tutorials."
+        tone="yellow"
+      />
+
       {/* 5. Simple Flower Drawing Ideas to Practice */}
       <Section id="simple-flower-drawing-ideas-to-practice" tone="paper">
         <div className="mx-auto mb-8 max-w-[760px]">
@@ -536,6 +552,14 @@ export default async function HomePage() {
         </div>
       </Section>
 
+      {/* Shop This: middle of the homepage, like drawinging.com */}
+      <AffiliateProducts
+        products={HOME_SHOP_MIDDLE}
+        heading="More Flower Drawing Supplies"
+        intro="Markers, crayons, workbooks and a light pad for tracing your practice worksheets."
+        tone="mint"
+      />
+
       {/* 10. Skill levels */}
       <Section id="find-a-flower-drawing-that-matches-your-skill-level">
         <div className="mx-auto mb-8 max-w-[760px]">
@@ -582,7 +606,9 @@ export default async function HomePage() {
 
       {/* 12. Explore More Easy Flowers Drawing Ideas */}
       <Section id="explore-more-easy-flowers-drawing-ideas">
-        <div className="mx-auto mb-8 max-w-[760px]">
+        <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="min-w-0">
+        <div className="mb-8 max-w-[760px]">
           <h2 className="heading-section">Explore More Easy Flowers Drawing Ideas</h2>
           <p className="mt-4">
             Browse our growing collection of individual flower tutorials. Each post focuses on one
@@ -634,7 +660,7 @@ export default async function HomePage() {
             </Link>
           </article>
         </div>
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {tutorials.map((tutorial) => (
             <TutorialCard key={tutorial.slug} tutorial={tutorial} />
           ))}
@@ -643,6 +669,18 @@ export default async function HomePage() {
           <ButtonLink href="/flower-drawing/" variant="coral">
             View All Flower Tutorials
           </ButtonLink>
+        </div>
+        </div>
+        <aside
+          className="xl:sticky xl:top-24"
+          aria-label="Recommended drawing kits"
+        >
+          <AffiliateProducts
+            products={HOME_SHOP_SIDEBAR}
+            heading="Drawing Kits We Recommend"
+            variant="sidebar"
+          />
+        </aside>
         </div>
       </Section>
 
@@ -655,6 +693,14 @@ export default async function HomePage() {
           <FaqAccordion items={homepageFaqs} idPrefix="home-faq" />
         </div>
       </Section>
+
+      {/* Shop This: final section before the closing CTA, like drawinging.com */}
+      <AffiliateProducts
+        products={HOME_SHOP_FOOTER}
+        heading="Drawing Supplies to Stock Up On"
+        intro="Sketchbooks, coloured pencils and watercolours for your next flower drawing."
+        tone="sky"
+      />
 
       {/* 14. Final CTA */}
       <Section id="start-your-next-flower-drawing">

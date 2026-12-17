@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AffiliateProducts } from "@/components/affiliate/AffiliateProducts";
 import { DrawAlongLauncher } from "@/components/draw-along/DrawAlongLauncher";
 import { PaperTape } from "@/components/decorations/PaperTape";
 import { PencilStroke } from "@/components/decorations/PencilStroke";
@@ -11,6 +12,11 @@ import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { ProseText } from "@/components/ui/ProseText";
 import { Section } from "@/components/ui/Section";
 import { WorksheetActions } from "@/components/worksheets/WorksheetActions";
+import {
+  affiliateUrl,
+  productForMaterial,
+  productsForTutorial,
+} from "@/lib/affiliate-products";
 import { worksheetDownloadPath } from "@/lib/worksheets/resolve-worksheet";
 import type { DrawingTutorial } from "@/lib/draw-along/types";
 import type {
@@ -212,6 +218,61 @@ export function TutorialArticle({
   related,
   drawAlong = null,
 }: TutorialArticleProps) {
+  const affiliate = productsForTutorial(meta.slug);
+  const midStepIndex = Math.ceil(body.steps.items.length / 2);
+
+  const renderStep = (
+    step: (typeof body.steps.items)[number],
+    index: number,
+  ) => (
+    <article
+      key={step.title}
+      className={`surface-card overflow-hidden lg:grid lg:grid-cols-[0.95fr_1.05fr] ${stepCardTones[index % stepCardTones.length]}`}
+    >
+      {step.image ? (
+        <div className="border-b border-border bg-white p-4 lg:border-b-0 lg:border-r">
+          <Image
+            src={step.image.src}
+            alt={step.image.alt}
+            title={
+              step.image.title ??
+              (index === body.steps.items.length - 1
+                ? meta.featuredImageTitle
+                : undefined)
+            }
+            width={step.image.width}
+            height={step.image.height}
+            className="h-auto w-full rounded-xl object-contain"
+            sizes="(max-width: 1024px) 100vw, 520px"
+          />
+        </div>
+      ) : null}
+      <div className="prose-exact p-6">
+        <div className="mb-3 flex items-start gap-3">
+          <span
+            className={`step-badge ${stepBadgeTones[index % stepBadgeTones.length]}`}
+          >
+            {index + 1}
+          </span>
+          <h3 className="heading-card">{step.title}</h3>
+        </div>
+        {step.paragraphs.map((paragraph) => (
+          <p key={paragraph}>
+            <ProseText text={paragraph} />
+          </p>
+        ))}
+        {step.bullets ? (
+          <ProseList items={step.bullets} ordered={step.ordered} />
+        ) : null}
+        {step.closing ? (
+          <p>
+            <ProseText text={step.closing} />
+          </p>
+        ) : null}
+      </div>
+    </article>
+  );
+
   return (
     <>
       <Section tone="paper">
@@ -295,12 +356,30 @@ export function TutorialArticle({
               <ProseText text={body.materials.note} />
             </p>
             <ul>
-              {body.materials.items.map((item) => (
-                <li key={item}>
-                  <ProseText text={item} />
-                </li>
-              ))}
+              {body.materials.items.map((item) => {
+                const product = productForMaterial(item, affiliate.shownIds);
+                return (
+                  <li key={item}>
+                    <ProseText text={item} />
+                    {product ? (
+                      <a
+                        href={affiliateUrl(product.asin)}
+                        target="_blank"
+                        rel="sponsored nofollow noopener"
+                        aria-label={`Buy ${product.name} on Amazon`}
+                        className="ml-2 inline-block whitespace-nowrap rounded-full bg-ink px-3 py-1 align-middle text-xs font-bold text-white no-underline"
+                      >
+                        Get it on Amazon
+                      </a>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ul>
+            <p className="text-sm text-muted">
+              As an Amazon Associate, FlowerDrawings.org earns from qualifying
+              purchases made through these links, at no extra cost to you.
+            </p>
             {body.materials.extra ? (
               <p>
                 <ProseText text={body.materials.extra} />
@@ -309,6 +388,13 @@ export function TutorialArticle({
           </div>
         </Section>
       ) : null}
+
+      <AffiliateProducts
+        products={affiliate.top}
+        heading="Drawing Supplies for This Tutorial"
+        intro="Art supplies that work well for sketching, colouring and shading this flower."
+        tone="yellow"
+      />
 
       {body.preStepSections?.map((section, index) => (
         <ProseSectionBlock key={section.id} section={section} index={index} />
@@ -324,61 +410,53 @@ export function TutorialArticle({
           ))}
         </div>
 
-        <div className="space-y-10">
-          {body.steps.items.map((step, index) => (
-            <article
-              key={step.title}
-              className={`surface-card overflow-hidden lg:grid lg:grid-cols-[0.95fr_1.05fr] ${stepCardTones[index % stepCardTones.length]}`}
-            >
-              {step.image ? (
-                <div className="border-b border-border bg-white p-4 lg:border-b-0 lg:border-r">
-                  <Image
-                    src={step.image.src}
-                    alt={step.image.alt}
-                    title={
-                      step.image.title ??
-                      (index === body.steps.items.length - 1
-                        ? meta.featuredImageTitle
-                        : undefined)
-                    }
-                    width={step.image.width}
-                    height={step.image.height}
-                    className="h-auto w-full rounded-xl object-contain"
-                    sizes="(max-width: 1024px) 100vw, 520px"
-                  />
-                </div>
-              ) : null}
-              <div className="prose-exact p-6">
-                <div className="mb-3 flex items-start gap-3">
-                  <span
-                    className={`step-badge ${stepBadgeTones[index % stepBadgeTones.length]}`}
-                  >
-                    {index + 1}
-                  </span>
-                  <h3 className="heading-card">{step.title}</h3>
-                </div>
-                {step.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>
-                    <ProseText text={paragraph} />
-                  </p>
-                ))}
-                {step.bullets ? (
-                  <ProseList items={step.bullets} ordered={step.ordered} />
-                ) : null}
-                {step.closing ? (
-                  <p>
-                    <ProseText text={step.closing} />
-                  </p>
-                ) : null}
-              </div>
-            </article>
-          ))}
+        <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="min-w-0">
+            <div className="space-y-10">
+              {body.steps.items
+                .slice(0, midStepIndex)
+                .map((step, index) => renderStep(step, index))}
+            </div>
+
+            <div className="mt-10">
+              <AffiliateProducts
+                products={affiliate.midStep}
+                heading="Make Your Flower Pop With Colour"
+                intro="Halfway there — colours and kits for shading petals, leaves and stems."
+                variant="mid"
+              />
+            </div>
+
+            <div className="mt-10 space-y-10">
+              {body.steps.items
+                .slice(midStepIndex)
+                .map((step, index) => renderStep(step, midStepIndex + index))}
+            </div>
+          </div>
+
+          <aside
+            className="xl:sticky xl:top-24"
+            aria-label="Recommended drawing supplies"
+          >
+            <AffiliateProducts
+              products={affiliate.sidebar}
+              heading="Drawing Supplies We Recommend"
+              variant="sidebar"
+            />
+          </aside>
         </div>
       </Section>
 
       {body.sections.map((section, index) => (
         <ProseSectionBlock key={section.id} section={section} index={index} />
       ))}
+
+      <AffiliateProducts
+        products={affiliate.afterSteps}
+        heading="More Drawing Supplies to Explore"
+        intro="A few more pencils, colours and sketchbooks for your next flower drawing."
+        tone="mint"
+      />
 
       {body.worksheet && meta.worksheetImage && meta.worksheetPDF ? (
         <Section id={body.worksheet.id} tone="sky">

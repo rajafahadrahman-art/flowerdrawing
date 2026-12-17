@@ -58,6 +58,14 @@ export default function DisclaimerPage() {
                 responsibility of the parent, guardian, teacher, or adult supervising the activity.
               </p>
               <p>
+                FlowerDrawings.org is a participant in the Amazon Services LLC Associates Program,
+                an affiliate advertising program designed to provide a means for sites to earn
+                advertising fees by advertising and linking to Amazon.com. As an Amazon Associate,
+                FlowerDrawings.org earns from qualifying purchases made through affiliate links on
+                this website, at no extra cost to you. Product prices and availability shown on
+                this website are approximate and may change on Amazon.
+              </p>
+              <p>
                 FlowerDrawings.org content is not professional training advice, and it should not be
                 treated as medical, financial, or legal guidance.
               </p>
