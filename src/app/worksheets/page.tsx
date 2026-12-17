@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { AffiliateProducts } from "@/components/affiliate/AffiliateProducts";
 import { Breadcrumbs } from "@/components/tutorials/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { WorksheetCard } from "@/components/worksheets/WorksheetCard";
+import {
+  HOME_SHOP_MIDDLE,
+  HOME_SHOP_SIDEBAR,
+} from "@/lib/affiliate-products";
 import { siteConfig } from "@/lib/site";
 import { getWorksheetCollection } from "@/lib/worksheets/get-worksheets";
 
@@ -87,12 +92,31 @@ export default async function WorksheetsPage() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
-          {worksheets.map((worksheet) => (
-            <WorksheetCard key={worksheet.id} worksheet={worksheet} />
-          ))}
+        <div className="mt-12 grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_300px]">
+          <div className="grid min-w-0 gap-8 sm:grid-cols-2">
+            {worksheets.map((worksheet) => (
+              <WorksheetCard key={worksheet.id} worksheet={worksheet} />
+            ))}
+          </div>
+          <aside
+            className="xl:sticky xl:top-24"
+            aria-label="Recommended drawing kits"
+          >
+            <AffiliateProducts
+              products={HOME_SHOP_SIDEBAR}
+              heading="Drawing Kits We Recommend"
+              variant="sidebar"
+            />
+          </aside>
         </div>
       </Section>
+
+      <AffiliateProducts
+        products={HOME_SHOP_MIDDLE}
+        heading="Shop Worksheet Drawing Supplies"
+        intro="Markers, crayons, workbooks and a light pad for tracing your practice worksheets."
+        tone="mint"
+      />
     </>
   );
 }

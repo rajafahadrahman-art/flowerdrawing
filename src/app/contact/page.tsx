@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { AffiliateProducts } from "@/components/affiliate/AffiliateProducts";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ImportantPageNav } from "@/components/ui/ImportantPageNav";
 import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { HOME_SHOP_POPULAR } from "@/lib/affiliate-products";
 import { buildWebPageJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -55,6 +57,13 @@ export default function ContactPage() {
           </div>
         </div>
       </Section>
+
+      <AffiliateProducts
+        products={HOME_SHOP_POPULAR}
+        heading="Shop Flower Drawing Supplies"
+        intro="Pencils, colours, sketchbooks and kits that pair well with these flower tutorials."
+        tone="yellow"
+      />
     </>
   );
 }
