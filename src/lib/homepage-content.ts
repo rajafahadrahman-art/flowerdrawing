@@ -182,6 +182,10 @@ export const homepageTocItems = [
     label: "Explore More Easy Flowers Drawing Ideas",
   },
   {
+    id: "shop-flower-drawing-supplies",
+    label: "Shop Flower Drawing Supplies",
+  },
+  {
     id: "faq",
     label: "Frequently Asked Questions",
   },

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AffiliateProducts } from "@/components/affiliate/AffiliateProducts";
 import { DrawAlongLauncher } from "@/components/draw-along/DrawAlongLauncher";
 import { PaperTape } from "@/components/decorations/PaperTape";
 import { PencilStroke } from "@/components/decorations/PencilStroke";
@@ -11,6 +12,7 @@ import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { ProseText } from "@/components/ui/ProseText";
 import { Section } from "@/components/ui/Section";
 import { WorksheetActions } from "@/components/worksheets/WorksheetActions";
+import { productsForTutorial } from "@/lib/affiliate-products";
 import { worksheetDownloadPath } from "@/lib/worksheets/resolve-worksheet";
 import type { DrawingTutorial } from "@/lib/draw-along/types";
 import type {
@@ -212,6 +214,8 @@ export function TutorialArticle({
   related,
   drawAlong = null,
 }: TutorialArticleProps) {
+  const affiliate = productsForTutorial(meta.slug);
+
   return (
     <>
       <Section tone="paper">
@@ -310,6 +314,13 @@ export function TutorialArticle({
         </Section>
       ) : null}
 
+      <AffiliateProducts
+        products={affiliate.materials}
+        heading="Drawing Supplies for This Tutorial"
+        intro="Art supplies that work well for sketching, colouring and shading this flower."
+        tone="yellow"
+      />
+
       {body.preStepSections?.map((section, index) => (
         <ProseSectionBlock key={section.id} section={section} index={index} />
       ))}
@@ -379,6 +390,13 @@ export function TutorialArticle({
       {body.sections.map((section, index) => (
         <ProseSectionBlock key={section.id} section={section} index={index} />
       ))}
+
+      <AffiliateProducts
+        products={affiliate.afterSteps}
+        heading="More Drawing Supplies to Explore"
+        intro="A few more pencils, colours and sketchbooks for your next flower drawing."
+        tone="mint"
+      />
 
       {body.worksheet && meta.worksheetImage && meta.worksheetPDF ? (
         <Section id={body.worksheet.id} tone="sky">

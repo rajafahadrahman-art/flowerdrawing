@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { AffiliateProducts } from "@/components/affiliate/AffiliateProducts";
 import { DrawAlongLauncher } from "@/components/draw-along/DrawAlongLauncher";
 import { ColoredPencils } from "@/components/decorations/ColoredPencils";
 import { CrayonCluster } from "@/components/decorations/CrayonCluster";
@@ -18,6 +19,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
 import { WorksheetActions } from "@/components/worksheets/WorksheetActions";
+import { HOME_PRODUCTS } from "@/lib/affiliate-products";
 import { FLOWER_DRAWING_SLUG } from "@/lib/draw-along/types";
 import { getFlowerDrawingTutorial } from "@/lib/draw-along/get-draw-along";
 import {
@@ -645,6 +647,15 @@ export default async function HomePage() {
           </ButtonLink>
         </div>
       </Section>
+
+      {/* Shop This: affiliate drawing supplies */}
+      <AffiliateProducts
+        id="shop-flower-drawing-supplies"
+        products={HOME_PRODUCTS}
+        heading="Shop Flower Drawing Supplies"
+        intro="Pencils, colours, sketchbooks and kits that pair well with these flower tutorials."
+        tone="yellow"
+      />
 
       {/* 13. FAQs */}
       <Section id="faq" tone="lavender">
