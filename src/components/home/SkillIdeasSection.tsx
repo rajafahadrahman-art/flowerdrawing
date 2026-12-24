@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -15,6 +16,33 @@ const ideaLinks = [
   "/worksheets/",
   "/flower-drawing/sunflower-drawing/",
   "/flower-drawing/rose-drawing/",
+] as const;
+
+const ideaImages = [
+  {
+    src: "/images/home/idea-five-petal-flower.svg",
+    alt: "Detailed illustration of a blue five-petal flower with a yellow centre, stem and two green leaves",
+  },
+  {
+    src: "/images/home/idea-side-view-flower.svg",
+    alt: "Detailed illustration of a yellow side-view flower on a gently bending green stem with leaves",
+  },
+  {
+    src: "/images/home/idea-large-petals-flower.svg",
+    alt: "Detailed illustration of a pink flower with large petals and a yellow centre",
+  },
+  {
+    src: "/images/home/idea-small-floral-cluster.svg",
+    alt: "Detailed illustration of a small cluster of three white flowers with green stems and leaves",
+  },
+  {
+    src: "/images/home/idea-flower-plant.svg",
+    alt: "Detailed illustration of a purple flower plant with two buds and green leaves",
+  },
+  {
+    src: "/images/home/idea-pencil-flower-sketch.svg",
+    alt: "Pencil sketch illustration of a flower with shaded petals, stem and two leaves",
+  },
 ] as const;
 
 function LevelIcon({ index }: { index: number }) {
@@ -83,83 +111,6 @@ function CheckIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="skill-ideas__check-icon">
       <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function IdeaIllustration({ index }: { index: number }) {
-  const common = {
-    viewBox: "0 0 100 110",
-    "aria-hidden": true,
-    className: "skill-ideas__illustration",
-  } as const;
-  if (index === 0) {
-    return (
-      <svg {...common}>
-        <g fill="none" stroke="#5b8fc0" strokeWidth="2.4">
-          <circle cx="50" cy="24" r="13" /><circle cx="70" cy="40" r="13" /><circle cx="62" cy="62" r="13" />
-          <circle cx="38" cy="62" r="13" /><circle cx="30" cy="40" r="13" />
-          <path d="M50 72v30M50 90c-10 0-16-5-18-13 9 0 15 4 18 13Zm0-4c9-1 15-6 17-14-9 1-15 5-17 14Z" stroke="#5b8a72" />
-        </g>
-        <circle cx="50" cy="44" r="8" fill="#f7cf5f" stroke="#d9a441" strokeWidth="2" />
-      </svg>
-    );
-  }
-  if (index === 1) {
-    return (
-      <svg {...common}>
-        <path d="M38 18c4 10 10 14 17 15-2 14-10 24-24 25 3-8 3-16 0-24 4 4 8 6 12 6-3-7-5-14-5-22Z" fill="#f7d774" stroke="#c9972f" strokeWidth="2.4" strokeLinejoin="round" />
-        <path d="M34 58c-2 16-6 28-14 40M36 78c-12-2-20-10-23-22 11 1 19 8 23 22Zm2 8c10-4 15-12 16-24-10 3-16 11-16 24Z" fill="none" stroke="#7a9a4e" strokeWidth="2.4" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (index === 2) {
-    return (
-      <svg {...common}>
-        <g fill="#f6a9a0" stroke="#e07a72" strokeWidth="2.4">
-          <ellipse cx="50" cy="24" rx="15" ry="20" /><ellipse cx="76" cy="44" rx="20" ry="15" />
-          <ellipse cx="66" cy="70" rx="17" ry="19" /><ellipse cx="34" cy="70" rx="17" ry="19" />
-          <ellipse cx="24" cy="44" rx="20" ry="15" />
-        </g>
-        <circle cx="50" cy="48" r="10" fill="#f7cf5f" stroke="#d9a441" strokeWidth="2" />
-        <path d="M50 82v22" stroke="#5b8a72" strokeWidth="2.4" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (index === 3) {
-    return (
-      <svg {...common}>
-        <g fill="none" stroke="#4e9a6f" strokeWidth="2.2">
-          <circle cx="50" cy="30" r="9" /><circle cx="64" cy="42" r="9" /><circle cx="36" cy="42" r="9" /><circle cx="50" cy="52" r="9" />
-          <circle cx="22" cy="66" r="7" /><circle cx="80" cy="66" r="7" />
-          <path d="M50 60v42M22 74v28M80 74v28M50 86c-9 0-15-4-17-11 8 0 14 3 17 11Zm0-4c8-1 14-5 16-12-8 1-14 4-16 12Z" />
-        </g>
-        <circle cx="50" cy="42" r="5" fill="#f7d774" /><circle cx="22" cy="66" r="4" fill="#f6a9a0" /><circle cx="80" cy="66" r="4" fill="#dcc7f7" />
-      </svg>
-    );
-  }
-  if (index === 4) {
-    return (
-      <svg {...common}>
-        <g fill="#dcc7f7" stroke="#9b6dd6" strokeWidth="2.3">
-          <ellipse cx="50" cy="18" rx="11" ry="15" /><ellipse cx="70" cy="32" rx="15" ry="11" />
-          <ellipse cx="64" cy="54" rx="13" ry="14" /><ellipse cx="36" cy="54" rx="13" ry="14" /><ellipse cx="30" cy="32" rx="15" ry="11" />
-        </g>
-        <circle cx="50" cy="38" r="8" fill="#fdf0c0" stroke="#d9a441" strokeWidth="2" />
-        <path d="M50 64v40M50 88c-12 0-20-6-23-16 11 0 19 5 23 16Zm0-6c11-1 18-7 21-17-11 1-18 6-21 17Z" fill="none" stroke="#5b8a72" strokeWidth="2.3" />
-        <circle cx="82" cy="76" r="7" fill="#f6a9a0" stroke="#e07a72" strokeWidth="2" />
-      </svg>
-    );
-  }
-  return (
-    <svg {...common}>
-      <g fill="none" stroke="#7a6a5c" strokeWidth="2.2">
-        <ellipse cx="50" cy="22" rx="13" ry="18" /><ellipse cx="74" cy="42" rx="18" ry="13" />
-        <ellipse cx="64" cy="66" rx="15" ry="17" /><ellipse cx="36" cy="66" rx="15" ry="17" /><ellipse cx="26" cy="42" rx="18" ry="13" />
-        <path d="M50 80v24M50 94c-10 0-17-5-20-13 9 0 16 4 20 13Zm0-4c9-1 15-6 18-14-9 1-15 5-18 14Z" />
-        <path d="M42 40h16M40 48h20M44 56h12" stroke="#b3a696" />
-      </g>
-      <circle cx="50" cy="46" r="8" fill="none" stroke="#7a6a5c" strokeWidth="2.2" />
     </svg>
   );
 }
@@ -284,7 +235,14 @@ export function SkillIdeasSection({
                     Try This <span aria-hidden="true">→</span>
                   </Link>
                 </div>
-                <IdeaIllustration index={index} />
+                <Image
+                  src={ideaImages[index].src}
+                  alt={ideaImages[index].alt}
+                  width={640}
+                  height={640}
+                  unoptimized
+                  className="skill-ideas__illustration"
+                />
               </article>
             );
           })}
