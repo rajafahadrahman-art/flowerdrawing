@@ -18,6 +18,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
 import { FlowerPicker } from "@/components/home/FlowerPicker";
 import { PracticeIdeasSection, SkillLevelSection } from "@/components/home/SkillIdeasSection";
+import { DrawingTips } from "@/components/tutorial/DrawingTips";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
 import { WorksheetActions } from "@/components/worksheets/WorksheetActions";
 import {
@@ -507,21 +508,18 @@ export default async function HomePage() {
       />
 
       {/* 11. Drawing tips */}
-      <Section id="tips-for-better-drawing-of-flower" tone="paper">
-        <div className="mx-auto max-w-[760px]">
-          <div className="surface-card surface-card--yellow border border-yellow p-6 sm:p-8">
-            <h2 className="heading-section">Tips for Better Drawing of Flower</h2>
-            <ul className="checklist mt-4">
-              {drawingTips.map((tip) => (
-                <li key={tip}>{tip}</li>
-              ))}
-            </ul>
-            <p className="mt-4 text-muted">
-              The goal is not to produce a perfect picture on the first attempt. Each sketch helps
-              you become more comfortable with lines, shapes, observation, and proportion.
-            </p>
-          </div>
-        </div>
+      <Section id="tips-for-better-drawing-of-flower" className="drawing-tips-band">
+        <DrawingTips
+          title="Tips for Better Drawing of Flower"
+          highlightWord="Flower"
+          illustrationSrc="/images/flower-drawing/daisy-drawing/daisy-drawing-coloured.svg"
+          illustrationAlt="coloured daisy flower drawing"
+          tips={[...drawingTips]}
+          closing={[
+            "The goal is not to produce a perfect picture on the first attempt. Each sketch helps you become more comfortable with lines, shapes, observation, and proportion.",
+          ]}
+          storageKey="home:tips-for-better-drawing-of-flower"
+        />
       </Section>
 
       {/* 12. Explore More Easy Flowers Drawing Ideas */}

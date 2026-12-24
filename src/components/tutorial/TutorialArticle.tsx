@@ -5,6 +5,7 @@ import { DrawAlongLauncher } from "@/components/draw-along/DrawAlongLauncher";
 import { PaperTape } from "@/components/decorations/PaperTape";
 import { PencilStroke } from "@/components/decorations/PencilStroke";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
+import { DrawingTips } from "@/components/tutorial/DrawingTips";
 import { StepPlayer } from "@/components/tutorial/StepPlayer";
 import { Breadcrumbs } from "@/components/tutorials/Breadcrumbs";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
@@ -114,12 +115,31 @@ function ProseList({
   );
 }
 
+
+const flowerNameBySlug: Record<string, string> = {
+  "rose-drawing": "Rose",
+  "tulip-drawing": "Tulip",
+  "sunflower-drawing": "Sunflower",
+  "hibiscus-flower-drawing": "Hibiscus",
+  "lily-flower-drawing": "Lily",
+  "peony-drawing": "Peony",
+  "orchid-drawing": "Orchid",
+  "lotus-flower-drawing": "Lotus",
+  "daisy-drawing": "Daisy",
+};
+
+function colouredFlowerImage(slug: string) {
+  return `/images/flower-drawing/${slug}/${slug}-coloured.svg`;
+}
+
 function ProseSectionBlock({
   section,
   index,
+  slug,
 }: {
   section: TutorialProseSection;
   index: number;
+  slug: string;
 }) {
   const cardTone =
     section.cardVariant === "mistake"
@@ -132,6 +152,38 @@ function ProseSectionBlock({
     : index % 2 === 0
       ? "surface"
       : "default";
+
+  const isTipsSection = /tips/i.test(section.title) && !section.cards;
+  if (isTipsSection) {
+    const flowerName = flowerNameBySlug[slug];
+    const highlightWord =
+      flowerName && section.title.toLowerCase().includes(flowerName.toLowerCase())
+        ? flowerName
+        : section.title.toLowerCase().includes("flower")
+          ? "Flower"
+          : section.title.split(" ")[0];
+    return (
+      <Section className="drawing-tips-band">
+        <DrawingTips
+          id={section.id}
+          title={section.title}
+          highlightWord={highlightWord}
+          illustrationSrc={colouredFlowerImage(slug)}
+          illustrationAlt={`coloured ${flowerName?.toLowerCase() ?? "flower"} flower drawing`}
+          intro={[...(section.intro ?? []), ...(section.paragraphs ?? [])]}
+          tips={section.checklist ?? section.bullets ?? []}
+          closing={
+            section.closing
+              ? Array.isArray(section.closing)
+                ? section.closing
+                : [section.closing]
+              : []
+          }
+          storageKey={`${slug}:${section.id}`}
+        />
+      </Section>
+    );
+  }
 
   return (
     <Section id={section.id} tone={tone}>
@@ -346,7 +398,7 @@ export function TutorialArticle({
       </Section>
 
       {body.preInfoSections?.map((section, index) => (
-        <ProseSectionBlock key={section.id} section={section} index={index} />
+        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} />
       ))}
 
       <Section id={body.info.id} tone="paper">
@@ -418,7 +470,7 @@ export function TutorialArticle({
       />
 
       {body.preStepSections?.map((section, index) => (
-        <ProseSectionBlock key={section.id} section={section} index={index} />
+        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} />
       ))}
 
       <Section id={body.steps.id}>
@@ -469,7 +521,7 @@ export function TutorialArticle({
       </Section>
 
       {body.sections.map((section, index) => (
-        <ProseSectionBlock key={section.id} section={section} index={index} />
+        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} />
       ))}
 
       <AffiliateProducts
