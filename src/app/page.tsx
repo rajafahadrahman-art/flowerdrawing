@@ -9,7 +9,6 @@ import { FlowerDoodle } from "@/components/decorations/FlowerDoodle";
 import { PaintDots } from "@/components/decorations/PaintDots";
 import { PaperTape } from "@/components/decorations/PaperTape";
 import { PencilStroke } from "@/components/decorations/PencilStroke";
-import { StarDoodle } from "@/components/decorations/StarDoodle";
 import { AboutAuthor } from "@/components/ui/AboutAuthor";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
@@ -18,6 +17,7 @@ import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
 import { FlowerPicker } from "@/components/home/FlowerPicker";
+import { SkillIdeasSection } from "@/components/home/SkillIdeasSection";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
 import { WorksheetActions } from "@/components/worksheets/WorksheetActions";
 import {
@@ -89,15 +89,6 @@ const stepCardTones = [
   "surface-card--paper",
 ] as const;
 
-const ideaCardTones = [
-  "surface-card--sky",
-  "surface-card--yellow",
-  "surface-card--coral",
-  "surface-card--mint",
-  "surface-card--lavender",
-  "surface-card--peach",
-] as const;
-
 const shapeIcons = [
   "shape",
   "proportion",
@@ -114,12 +105,6 @@ const shapeCardTones = [
   "surface-card--yellow",
   "surface-card--lavender",
   "surface-card--peach",
-] as const;
-
-const skillCardTones = [
-  "surface-card--mint",
-  "surface-card--sky",
-  "surface-card--lavender",
 ] as const;
 
 export default async function HomePage() {
@@ -343,42 +328,8 @@ export default async function HomePage() {
         tone="yellow"
       />
 
-      {/* 5. Simple Flower Drawing Ideas to Practice */}
-      <Section id="simple-flower-drawing-ideas-to-practice" tone="paper">
-        <div className="mx-auto mb-8 max-w-[760px]">
-          <div className="mb-2 flex items-center gap-3">
-            <h2 className="heading-section">Simple Flower Drawing Ideas to Practice</h2>
-            <span className="decoration-hide-mobile">
-              <FlowerDoodle className="h-10 w-10" />
-            </span>
-          </div>
-          <p className="mt-4">
-            Not every practice session needs a complicated subject. Short drawing exercises are
-            useful for improving line control, proportion, and confidence.
-          </p>
-          <p className="mt-3">Try these approachable ideas in your sketchbook:</p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {practiceIdeas.map((idea, index) => (
-            <article
-              key={idea.title}
-              className={`surface-card surface-card--hover relative p-5 ${ideaCardTones[index]}`}
-            >
-              {index % 3 === 0 ? (
-                <span className="decoration-hide-mobile pointer-events-none absolute right-3 top-3 opacity-60">
-                  <StarDoodle className="h-5 w-5" />
-                </span>
-              ) : null}
-              <h3 className="heading-card">{idea.title}</h3>
-              {idea.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="mt-3 text-muted">
-                  {paragraph}
-                </p>
-              ))}
-            </article>
-          ))}
-        </div>
-      </Section>
+      {/* 5. Skill level + Simple Flower Drawing Ideas to Practice (mockup section) */}
+      <SkillIdeasSection skillLevels={skillLevels} practiceIdeas={practiceIdeas} />
 
       {/* 6. Flower Drawing for Beginners */}
       <Section id="flower-drawing-for-beginners">
@@ -437,7 +388,7 @@ export default async function HomePage() {
           {shapeElements.map((element, index) => (
             <article
               key={element.title}
-              className={`surface-card surface-card--hover p-5 ${shapeCardTones[index]}`}
+              className={`surface-card surface-card--hover skill-ideas__shape-card p-5 ${shapeCardTones[index]}`}
             >
               <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-ink shadow-[var(--shadow-button)]">
                 <ShapeConceptIcon name={shapeIcons[index]} />
@@ -551,32 +502,6 @@ export default async function HomePage() {
         intro="Markers, crayons, workbooks and a light pad for tracing your practice worksheets."
         tone="mint"
       />
-
-      {/* 10. Skill levels */}
-      <Section id="find-a-flower-drawing-that-matches-your-skill-level">
-        <div className="mx-auto mb-8 max-w-[760px]">
-          <h2 className="heading-section">Find a Flower Drawing That Matches Your Skill Level</h2>
-          <p className="mt-4">
-            Choose a simple floral drawing that matches your current skill level and the amount of
-            detail you want to practice.
-          </p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {skillLevels.map((level, index) => (
-            <article
-              key={level.title}
-              className={`surface-card surface-card--hover p-5 ${skillCardTones[index]}`}
-            >
-              <h3 className="heading-card">{level.title}</h3>
-              <p className="mt-3 text-muted">{level.text}</p>
-            </article>
-          ))}
-        </div>
-        <p className="mx-auto mt-8 max-w-[760px] text-muted">
-          You can repeat an easy tutorial several times before moving to the next level. Improvement
-          often comes from practicing familiar shapes rather than constantly choosing a new subject.
-        </p>
-      </Section>
 
       {/* 11. Drawing tips */}
       <Section id="tips-for-better-drawing-of-flower" tone="paper">
