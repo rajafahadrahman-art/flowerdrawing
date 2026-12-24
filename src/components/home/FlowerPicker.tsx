@@ -161,7 +161,7 @@ export function FlowerPicker({ tutorials }: { tutorials: TutorialMeta[] }) {
                 </div>
               </div>
               <div className="space-y-2 p-3 text-center">
-                <h3 className="heading-card !text-base capitalize">
+                <h3 className="heading-card capitalize">
                   {tutorial.focusKeyword.replace(/\s+drawing$/i, "")}
                 </h3>
                 <p className="text-sm text-muted">{tutorial.difficulty}</p>

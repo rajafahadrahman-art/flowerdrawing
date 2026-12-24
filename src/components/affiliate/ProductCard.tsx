@@ -60,7 +60,7 @@ export function ProductCard({
           slider ? "items-center p-4 pt-1" : compact ? "p-4" : "p-5"
         }`}
       >
-        <h3 className={slider ? "text-base font-semibold leading-snug" : "heading-card"}>
+        <h3 className={"heading-card"}>
           {product.name}
         </h3>
         {!compact && !slider ? <p className="text-muted">{product.benefit}</p> : null}

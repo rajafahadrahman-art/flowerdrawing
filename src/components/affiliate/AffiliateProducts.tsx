@@ -50,7 +50,7 @@ export function AffiliateProducts({
         aria-label={heading}
       >
         <p className="eyebrow">Shop This</p>
-        <h2 className="heading-card mt-2">{heading}</h2>
+        <h2 className="heading-section mt-2">{heading}</h2>
         <div className="mt-4 grid gap-4">
           {products.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} compact />
@@ -66,7 +66,7 @@ export function AffiliateProducts({
       <div aria-label={heading}>
         <div className="pl-14 sm:pl-16">
           <p className="eyebrow">Shop This</p>
-          <h2 className="heading-section mt-1 text-[1.7rem] leading-tight">{heading}</h2>
+          <h2 className="heading-section mt-1">{heading}</h2>
           {intro ? <p className="mt-2 text-muted">{intro}</p> : null}
         </div>
         <div className="mt-4">
@@ -81,7 +81,7 @@ export function AffiliateProducts({
     <Section id={id} tone={tone}>
       <div className="mb-4 max-w-[760px] pl-14 sm:pl-16">
         <p className="eyebrow">Shop This</p>
-        <h2 className="heading-section toc-target mt-1 text-[1.7rem] leading-tight">
+        <h2 className="heading-section toc-target mt-1">
           {heading}
         </h2>
         {intro ? <p className="mt-2 text-muted">{intro}</p> : null}

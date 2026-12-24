@@ -180,7 +180,7 @@ export function StepPlayer({ slug, steps, worksheetPrintHref }: StepPlayerProps)
           <p className="step-card__count" aria-live="polite">
             Step {index + 1} of {total}
           </p>
-          <h3 className="heading-card !text-2xl">{step.title}</h3>
+          <h3 className="heading-card">{step.title}</h3>
 
           <div className="petal-progress" role="group" aria-label="Step progress">
             {steps.map((item, itemIndex) => (
