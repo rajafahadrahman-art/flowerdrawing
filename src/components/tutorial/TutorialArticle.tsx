@@ -322,6 +322,18 @@ export function TutorialArticle({
           </div>
         </div>
 
+        <div className="mt-10">
+          <StepPlayer
+            slug={meta.slug}
+            steps={body.steps.items}
+            worksheetPrintHref={
+              meta.worksheetPDF || meta.worksheetImage
+                ? worksheetPrintPath(meta.slug)
+                : null
+            }
+          />
+        </div>
+
         {drawAlong ? (
           <div className="mx-auto mt-8 max-w-[860px]">
             <DrawAlongLauncher tutorial={drawAlong} />
@@ -418,16 +430,6 @@ export function TutorialArticle({
             </p>
           ))}
         </div>
-
-        <StepPlayer
-          slug={meta.slug}
-          steps={body.steps.items}
-          worksheetPrintHref={
-            meta.worksheetPDF || meta.worksheetImage
-              ? worksheetPrintPath(meta.slug)
-              : null
-          }
-        />
 
         <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0">

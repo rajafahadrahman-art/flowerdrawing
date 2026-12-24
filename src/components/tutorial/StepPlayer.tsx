@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ProseText } from "@/components/ui/ProseText";
 import type { TutorialStep } from "@/lib/tutorials/body-types";
 
 type StepPlayerProps = {
@@ -23,8 +22,8 @@ const confettiPieces = [
 
 /**
  * Interactive one-step-at-a-time player in the chosen blush/coral style.
- * Renders the existing step images and step text exactly as supplied;
- * the full step-by-step article below it is unchanged.
+ * Shows only the existing step image and step title; the full step
+ * descriptions live in the step-by-step article below, not here.
  */
 export function StepPlayer({ slug, steps, worksheetPrintHref }: StepPlayerProps) {
   const [index, setIndex] = useState(0);
@@ -98,12 +97,7 @@ export function StepPlayer({ slug, steps, worksheetPrintHref }: StepPlayerProps)
     }
     if (!("speechSynthesis" in window)) return;
     const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
-    const spoken = [
-      step.title,
-      ...step.paragraphs.map(plain),
-      ...(step.bullets ?? []).map(plain),
-      ...(step.closing ? [plain(step.closing)] : []),
-    ].join(". ");
+    const spoken = `Step ${index + 1} of ${total}. ${plain(step.title)}`;
     const utterance = new SpeechSynthesisUtterance(spoken);
     utterance.rate = 0.92;
     utterance.onend = () => setSpeaking(false);
@@ -126,7 +120,7 @@ export function StepPlayer({ slug, steps, worksheetPrintHref }: StepPlayerProps)
 
   return (
     <div
-      className="step-player relative mb-10"
+      className="step-player relative"
       aria-label="Draw Along step player"
       tabIndex={0}
       onKeyDown={(event) => {
@@ -187,20 +181,6 @@ export function StepPlayer({ slug, steps, worksheetPrintHref }: StepPlayerProps)
             Step {index + 1} of {total}
           </p>
           <h3 className="heading-card !text-2xl">{step.title}</h3>
-          {step.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="text-lg">
-              <ProseText text={paragraph} />
-            </p>
-          ))}
-          {step.bullets ? (
-            <ul className="text-lg">
-              {step.bullets.map((item) => (
-                <li key={item}>
-                  <ProseText text={item} />
-                </li>
-              ))}
-            </ul>
-          ) : null}
 
           <div className="petal-progress" role="group" aria-label="Step progress">
             {steps.map((item, itemIndex) => (
@@ -264,14 +244,6 @@ export function StepPlayer({ slug, steps, worksheetPrintHref }: StepPlayerProps)
             </button>
           </div>
 
-          <p className="step-tip">
-            💡 <strong>Tip:</strong>{" "}
-            {step.closing ? (
-              <ProseText text={step.closing} />
-            ) : (
-              "Keep your lines light so they are easy to adjust later."
-            )}
-          </p>
         </div>
 
         <div className="step-side-actions" role="group" aria-label="More ways to practise">
