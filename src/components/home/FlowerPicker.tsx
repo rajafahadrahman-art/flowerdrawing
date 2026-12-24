@@ -5,6 +5,27 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { TutorialMeta } from "@/lib/tutorials/types";
 
+/**
+ * Outline (last line-drawing step) shown beside the finished featured image,
+ * matching the mockup pairing. Paths verified against public/images assets;
+ * the site artwork is outline + shaded final, with no separate coloured file.
+ */
+const outlineImages: Record<string, string> = {
+  "rose-drawing": "/images/flower-drawing/rose-drawing/rose-drawing-step-8.webp",
+  "tulip-drawing": "/images/flower-drawing/tulip-drawing/tulip-drawing-step-7.webp",
+  "sunflower-drawing":
+    "/images/flower-drawing/sunflower-drawing/sunflower-drawing-step-8.webp",
+  "hibiscus-flower-drawing":
+    "/images/flower-drawing/hibiscus-flower-drawing/hibiscus-flower-drawing-step-8.webp",
+  "lily-flower-drawing":
+    "/images/flower-drawing/lily-flower-drawing/lily-flower-drawing-step-7.webp",
+  "peony-drawing": "/images/flower-drawing/peony-drawing/peony-drawing-step-8.webp",
+  "orchid-drawing": "/images/flower-drawing/orchid-drawing/orchid-drawing-step-7.webp",
+  "lotus-flower-drawing":
+    "/images/flower-drawing/lotus-flower-drawing/lotus-flower-drawing-step-7.webp",
+  "daisy-drawing": "/images/flower-drawing/daisy-drawing/daisy-drawing-step-8.webp",
+};
+
 const cardTones = [
   "surface-card--coral",
   "surface-card--peach",
@@ -92,15 +113,27 @@ export function FlowerPicker({ tutorials }: { tutorials: TutorialMeta[] }) {
               aria-label={tutorial.title}
             >
               <div className="relative border-b-2 border-white/70 bg-white p-2">
-                <Image
-                  src={tutorial.featuredImage}
-                  alt={tutorial.featuredImageAlt}
-                  title={tutorial.featuredImageTitle}
-                  width={1448}
-                  height={1086}
-                  className="h-auto w-full rounded-2xl object-contain"
-                  sizes="180px"
-                />
+                <div className="grid grid-cols-2 items-center gap-1">
+                  {outlineImages[tutorial.slug] ? (
+                    <Image
+                      src={outlineImages[tutorial.slug]}
+                      alt={`${tutorial.focusKeyword.replace(/\s+drawing$/i, "")} outline drawing`}
+                      width={1448}
+                      height={1086}
+                      className="h-auto w-full rounded-2xl object-contain"
+                      sizes="90px"
+                    />
+                  ) : null}
+                  <Image
+                    src={tutorial.featuredImage}
+                    alt={tutorial.featuredImageAlt}
+                    title={tutorial.featuredImageTitle}
+                    width={1448}
+                    height={1086}
+                    className="h-auto w-full rounded-2xl object-contain"
+                    sizes="90px"
+                  />
+                </div>
                 {completed.has(tutorial.slug) ? (
                   <span className="done-sticker" aria-label="Completed">
                     ★ Done
