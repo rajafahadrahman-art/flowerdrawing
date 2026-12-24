@@ -17,7 +17,7 @@ import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
 import { FlowerPicker } from "@/components/home/FlowerPicker";
-import { SkillIdeasSection } from "@/components/home/SkillIdeasSection";
+import { PracticeIdeasSection, SkillLevelSection } from "@/components/home/SkillIdeasSection";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
 import { WorksheetActions } from "@/components/worksheets/WorksheetActions";
 import {
@@ -268,6 +268,9 @@ export default async function HomePage() {
         </div>
       </Section>
 
+      {/* Simple Flower Drawing Ideas to Practice — above How to Draw a Flower Step by Step */}
+      <PracticeIdeasSection practiceIdeas={practiceIdeas} />
+
       {/* 4. How to Draw a Flower Step by Step */}
       <Section id="how-to-draw-a-flower-step-by-step">
         <div className="mx-auto mb-10 max-w-[760px] text-center">
@@ -328,8 +331,8 @@ export default async function HomePage() {
         tone="yellow"
       />
 
-      {/* 5. Skill level + Simple Flower Drawing Ideas to Practice (mockup section) */}
-      <SkillIdeasSection skillLevels={skillLevels} practiceIdeas={practiceIdeas} />
+      {/* 5. Skill level (mockup section) */}
+      <SkillLevelSection skillLevels={skillLevels} />
 
       {/* 6. Flower Drawing for Beginners */}
       <Section id="flower-drawing-for-beginners">

@@ -115,42 +115,12 @@ function CheckIcon() {
   );
 }
 
-export function SkillIdeasSection({
+export function SkillLevelSection({
   skillLevels,
-  practiceIdeas,
 }: {
   skillLevels: readonly SkillLevel[];
-  practiceIdeas: readonly PracticeIdea[];
 }) {
   const [level, setLevel] = useState("Beginner");
-  const [favourites, setFavourites] = useState<string[]>([]);
-  const [tried, setTried] = useState<string[]>([]);
-
-  useEffect(() => {
-    try {
-      setFavourites(JSON.parse(window.localStorage.getItem("flowerdrawings:idea-favourites") ?? "[]"));
-      setTried(JSON.parse(window.localStorage.getItem("flowerdrawings:ideas-tried") ?? "[]"));
-    } catch {
-      /* storage unavailable */
-    }
-  }, []);
-
-  const toggleFavourite = (title: string) => {
-    setFavourites((prev) => {
-      const next = prev.includes(title) ? prev.filter((t) => t !== title) : [...prev, title];
-      try { window.localStorage.setItem("flowerdrawings:idea-favourites", JSON.stringify(next)); } catch { /* ignore */ }
-      return next;
-    });
-  };
-
-  const markTried = (title: string) => {
-    setTried((prev) => {
-      if (prev.includes(title)) return prev;
-      const next = [...prev, title];
-      try { window.localStorage.setItem("flowerdrawings:ideas-tried", JSON.stringify(next)); } catch { /* ignore */ }
-      return next;
-    });
-  };
 
   return (
     <section className="skill-ideas">
@@ -190,7 +160,48 @@ export function SkillIdeasSection({
           You can repeat an easy tutorial several times before moving to the next level.<br />
           Improvement often comes from practicing familiar shapes rather than constantly choosing a new subject.
         </p>
+      </div>
+    </section>
+  );
+}
 
+export function PracticeIdeasSection({
+  practiceIdeas,
+}: {
+  practiceIdeas: readonly PracticeIdea[];
+}) {
+  const [favourites, setFavourites] = useState<string[]>([]);
+  const [tried, setTried] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      setFavourites(JSON.parse(window.localStorage.getItem("flowerdrawings:idea-favourites") ?? "[]"));
+      setTried(JSON.parse(window.localStorage.getItem("flowerdrawings:ideas-tried") ?? "[]"));
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+
+  const toggleFavourite = (title: string) => {
+    setFavourites((prev) => {
+      const next = prev.includes(title) ? prev.filter((t) => t !== title) : [...prev, title];
+      try { window.localStorage.setItem("flowerdrawings:idea-favourites", JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
+
+  const markTried = (title: string) => {
+    setTried((prev) => {
+      if (prev.includes(title)) return prev;
+      const next = [...prev, title];
+      try { window.localStorage.setItem("flowerdrawings:ideas-tried", JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
+
+  return (
+    <section className="skill-ideas skill-ideas--ideas">
+      <div className="container-main">
         <div id="simple-flower-drawing-ideas-to-practice" className="skill-ideas__ideas-head">
           <h2 className="skill-ideas__ideas-title">Simple Flower Drawing Ideas to Practice</h2>
           <p>
