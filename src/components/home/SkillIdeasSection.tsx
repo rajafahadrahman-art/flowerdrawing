@@ -18,19 +18,71 @@ const ideaLinks = [
 ] as const;
 
 function LevelIcon({ index }: { index: number }) {
+  // Icons matched to the approved mockup: sprout / leafy plant / bar chart.
   if (index === 2) {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true" className="skill-ideas__level-icon">
-        <path d="M5 20v-6M12 20V9M19 20V4" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" fill="none" />
+        <rect x="4" y="13" width="3.6" height="7" rx="1.8" fill="#9b6dd6" />
+        <rect x="10.2" y="9" width="3.6" height="11" rx="1.8" fill="#9b6dd6" />
+        <rect x="16.4" y="4.5" width="3.6" height="15.5" rx="1.8" fill="#9b6dd6" />
+      </svg>
+    );
+  }
+  if (index === 1) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="skill-ideas__level-icon">
+        <g fill="none" stroke="#2f7fc4" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 21.5v-11" />
+          <path d="M12 15.5c-3.2.2-5.4-1.4-6.3-4.4 3-.3 5.3 1.2 6.3 4.4Z" />
+          <path d="M12 13.5c3.2.2 5.4-1.4 6.3-4.4-3-.3-5.3 1.2-6.3 4.4Z" />
+          <path d="M12 10.5c-2.6-.6-4.1-2.6-4.2-5.6 2.6.4 4.2 2.3 4.2 5.6Z" />
+          <path d="M12 10.5c2.6-.6 4.1-2.6 4.2-5.6-2.6.4-4.2 2.3-4.2 5.6Z" />
+          <path d="M12 7.5V2.8" />
+        </g>
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="skill-ideas__level-icon">
-      <path d="M12 21v-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M12 13C12 9 9 6.5 5 6.5c0 4 2.5 6.5 7 6.5Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path d="M12 11c0-4 3-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      {index === 1 ? <path d="M12 8V3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /> : null}
+      <g fill="none" stroke="#2f9e63" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 21.5v-9" />
+        <path d="M12 12.5C12 8.6 9.3 6.2 5 6.2c0 4.1 2.6 6.3 7 6.3Z" />
+        <path d="M12 10.5c0-3.9 2.7-6.3 7-6.3 0 4.1-2.6 6.3-7 6.3Z" />
+      </g>
+    </svg>
+  );
+}
+
+function SproutIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="skill-ideas__pill-icon">
+      <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 21.5v-9" />
+        <path d="M12 12.5C12 8.6 9.3 6.2 5 6.2c0 4.1 2.6 6.3 7 6.3Z" />
+        <path d="M12 10.5c0-3.9 2.7-6.3 7-6.3 0 4.1-2.6 6.3-7 6.3Z" />
+      </g>
+    </svg>
+  );
+}
+
+function StarIcon({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <path
+        d="M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 3 1.1-6.1L3.2 9.6l6.1-.8Z"
+        fill="#facf5d"
+        stroke="#e8a90c"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="skill-ideas__check-icon">
+      <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -44,19 +96,19 @@ function IdeaIllustration({ index }: { index: number }) {
   if (index === 0) {
     return (
       <svg {...common}>
-        <g fill="none" stroke="#4a90c4" strokeWidth="2.4">
+        <g fill="none" stroke="#5b8fc0" strokeWidth="2.4">
           <circle cx="50" cy="24" r="13" /><circle cx="70" cy="40" r="13" /><circle cx="62" cy="62" r="13" />
           <circle cx="38" cy="62" r="13" /><circle cx="30" cy="40" r="13" />
           <path d="M50 72v30M50 90c-10 0-16-5-18-13 9 0 15 4 18 13Zm0-4c9-1 15-6 17-14-9 1-15 5-17 14Z" stroke="#5b8a72" />
         </g>
-        <circle cx="50" cy="44" r="8" fill="#ffd66e" stroke="#d9a441" strokeWidth="2" />
+        <circle cx="50" cy="44" r="8" fill="#f7cf5f" stroke="#d9a441" strokeWidth="2" />
       </svg>
     );
   }
   if (index === 1) {
     return (
       <svg {...common}>
-        <path d="M38 18c4 10 10 14 17 15-2 14-10 24-24 25 3-8 3-16 0-24 4 4 8 6 12 6-3-7-5-14-5-22Z" fill="#ffe08a" stroke="#c9972f" strokeWidth="2.4" strokeLinejoin="round" />
+        <path d="M38 18c4 10 10 14 17 15-2 14-10 24-24 25 3-8 3-16 0-24 4 4 8 6 12 6-3-7-5-14-5-22Z" fill="#f7d774" stroke="#c9972f" strokeWidth="2.4" strokeLinejoin="round" />
         <path d="M34 58c-2 16-6 28-14 40M36 78c-12-2-20-10-23-22 11 1 19 8 23 22Zm2 8c10-4 15-12 16-24-10 3-16 11-16 24Z" fill="none" stroke="#7a9a4e" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     );
@@ -64,12 +116,12 @@ function IdeaIllustration({ index }: { index: number }) {
   if (index === 2) {
     return (
       <svg {...common}>
-        <g fill="#ffb3ab" stroke="#d96a63" strokeWidth="2.4">
+        <g fill="#f6a9a0" stroke="#e07a72" strokeWidth="2.4">
           <ellipse cx="50" cy="24" rx="15" ry="20" /><ellipse cx="76" cy="44" rx="20" ry="15" />
           <ellipse cx="66" cy="70" rx="17" ry="19" /><ellipse cx="34" cy="70" rx="17" ry="19" />
           <ellipse cx="24" cy="44" rx="20" ry="15" />
         </g>
-        <circle cx="50" cy="48" r="10" fill="#ffd66e" stroke="#d9a441" strokeWidth="2" />
+        <circle cx="50" cy="48" r="10" fill="#f7cf5f" stroke="#d9a441" strokeWidth="2" />
         <path d="M50 82v22" stroke="#5b8a72" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     );
@@ -82,32 +134,32 @@ function IdeaIllustration({ index }: { index: number }) {
           <circle cx="22" cy="66" r="7" /><circle cx="80" cy="66" r="7" />
           <path d="M50 60v42M22 74v28M80 74v28M50 86c-9 0-15-4-17-11 8 0 14 3 17 11Zm0-4c8-1 14-5 16-12-8 1-14 4-16 12Z" />
         </g>
-        <circle cx="50" cy="42" r="5" fill="#ffe08a" /><circle cx="22" cy="66" r="4" fill="#ffb3ab" /><circle cx="80" cy="66" r="4" fill="#cdbcf2" />
+        <circle cx="50" cy="42" r="5" fill="#f7d774" /><circle cx="22" cy="66" r="4" fill="#f6a9a0" /><circle cx="80" cy="66" r="4" fill="#dcc7f7" />
       </svg>
     );
   }
   if (index === 4) {
     return (
       <svg {...common}>
-        <g fill="#d9c8f5" stroke="#8a6fc9" strokeWidth="2.3">
+        <g fill="#dcc7f7" stroke="#9b6dd6" strokeWidth="2.3">
           <ellipse cx="50" cy="18" rx="11" ry="15" /><ellipse cx="70" cy="32" rx="15" ry="11" />
           <ellipse cx="64" cy="54" rx="13" ry="14" /><ellipse cx="36" cy="54" rx="13" ry="14" /><ellipse cx="30" cy="32" rx="15" ry="11" />
         </g>
-        <circle cx="50" cy="38" r="8" fill="#fff3c4" stroke="#d9a441" strokeWidth="2" />
+        <circle cx="50" cy="38" r="8" fill="#fdf0c0" stroke="#d9a441" strokeWidth="2" />
         <path d="M50 64v40M50 88c-12 0-20-6-23-16 11 0 19 5 23 16Zm0-6c11-1 18-7 21-17-11 1-18 6-21 17Z" fill="none" stroke="#5b8a72" strokeWidth="2.3" />
-        <circle cx="82" cy="76" r="7" fill="#ffb3ab" stroke="#d96a63" strokeWidth="2" />
+        <circle cx="82" cy="76" r="7" fill="#f6a9a0" stroke="#e07a72" strokeWidth="2" />
       </svg>
     );
   }
   return (
     <svg {...common}>
-      <g fill="none" stroke="#6b6259" strokeWidth="2.2">
+      <g fill="none" stroke="#7a6a5c" strokeWidth="2.2">
         <ellipse cx="50" cy="22" rx="13" ry="18" /><ellipse cx="74" cy="42" rx="18" ry="13" />
         <ellipse cx="64" cy="66" rx="15" ry="17" /><ellipse cx="36" cy="66" rx="15" ry="17" /><ellipse cx="26" cy="42" rx="18" ry="13" />
         <path d="M50 80v24M50 94c-10 0-17-5-20-13 9 0 16 4 20 13Zm0-4c9-1 15-6 18-14-9 1-15 5-18 14Z" />
-        <path d="M42 40h16M40 48h20M44 56h12" stroke="#a89c90" />
+        <path d="M42 40h16M40 48h20M44 56h12" stroke="#b3a696" />
       </g>
-      <circle cx="50" cy="46" r="8" fill="none" stroke="#6b6259" strokeWidth="2.2" />
+      <circle cx="50" cy="46" r="8" fill="none" stroke="#7a6a5c" strokeWidth="2.2" />
     </svg>
   );
 }
@@ -153,7 +205,7 @@ export function SkillIdeasSection({
     <section className="skill-ideas">
       <div className="container-main">
         <div id="find-a-flower-drawing-that-matches-your-skill-level" className="skill-ideas__head">
-          <p className="skill-ideas__pill">🌱 Choose Your Level</p>
+          <p className="skill-ideas__pill"><SproutIcon /> Choose Your Level</p>
           <h2 className="skill-ideas__title">Find a Flower Drawing That<br />Matches Your Skill Level</h2>
           <p className="skill-ideas__intro">
             Choose a simple floral drawing that matches your current skill level
@@ -177,7 +229,7 @@ export function SkillIdeasSection({
                   <span className="skill-ideas__level-title">{item.title}</span>
                   <span className="skill-ideas__level-text">{item.text}</span>
                 </span>
-                {selected ? <span className="skill-ideas__check" aria-hidden="true">✓</span> : null}
+                {selected ? <span className="skill-ideas__check" aria-hidden="true"><CheckIcon /></span> : null}
               </button>
             );
           })}
@@ -196,7 +248,7 @@ export function SkillIdeasSection({
           </p>
           <p>Try these approachable ideas in your sketchbook:</p>
           <div className="skill-ideas__sticker" aria-label={`${tried.length} of 6 ideas tried`}>
-            <span aria-hidden="true">⭐</span>
+            <StarIcon className="skill-ideas__sticker-star" />
             <strong>6 ideas<br />to try</strong>
             <span className="skill-ideas__sticker-bar" aria-hidden="true">
               <span style={{ width: `${(tried.length / 6) * 100}%` }} />
@@ -217,7 +269,7 @@ export function SkillIdeasSection({
                   onClick={() => toggleFavourite(idea.title)}
                   className={`skill-ideas__star${favourite ? " is-favourite" : ""}`}
                 >
-                  ★
+                  <StarIcon className="skill-ideas__star-icon" />
                 </button>
                 <div className="skill-ideas__card-body">
                   <h3>{idea.title}</h3>
