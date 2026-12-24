@@ -26,6 +26,26 @@ const outlineImages: Record<string, string> = {
   "daisy-drawing": "/images/flower-drawing/daisy-drawing/daisy-drawing-step-8.webp",
 };
 
+/**
+ * Coloured finished flower shown large beside the outline, matching the
+ * approved mockup. Each SVG embeds an optimised WebP illustration.
+ */
+const colouredImages: Record<string, string> = {
+  "rose-drawing": "/images/flower-drawing/rose-drawing/rose-drawing-coloured.svg",
+  "tulip-drawing": "/images/flower-drawing/tulip-drawing/tulip-drawing-coloured.svg",
+  "sunflower-drawing":
+    "/images/flower-drawing/sunflower-drawing/sunflower-drawing-coloured.svg",
+  "hibiscus-flower-drawing":
+    "/images/flower-drawing/hibiscus-flower-drawing/hibiscus-flower-drawing-coloured.svg",
+  "lily-flower-drawing":
+    "/images/flower-drawing/lily-flower-drawing/lily-flower-drawing-coloured.svg",
+  "peony-drawing": "/images/flower-drawing/peony-drawing/peony-drawing-coloured.svg",
+  "orchid-drawing": "/images/flower-drawing/orchid-drawing/orchid-drawing-coloured.svg",
+  "lotus-flower-drawing":
+    "/images/flower-drawing/lotus-flower-drawing/lotus-flower-drawing-coloured.svg",
+  "daisy-drawing": "/images/flower-drawing/daisy-drawing/daisy-drawing-coloured.svg",
+};
+
 const cardTones = [
   "surface-card--coral",
   "surface-card--peach",
@@ -112,33 +132,33 @@ export function FlowerPicker({ tutorials }: { tutorials: TutorialMeta[] }) {
               className="block h-full"
               aria-label={tutorial.title}
             >
-              <div className="relative border-b-2 border-white/70 bg-white p-2">
-                <div className="grid grid-cols-2 items-center gap-1">
+              <div className="border-b-2 border-white/70 bg-white">
+                <div className="grid grid-cols-2">
                   {outlineImages[tutorial.slug] ? (
-                    <Image
-                      src={outlineImages[tutorial.slug]}
-                      alt={`${tutorial.focusKeyword.replace(/\s+drawing$/i, "")} outline drawing`}
-                      width={1448}
-                      height={1086}
-                      className="h-auto w-full rounded-2xl object-contain"
-                      sizes="90px"
-                    />
+                    <div className="aspect-[3/4] overflow-hidden bg-white">
+                      <Image
+                        src={outlineImages[tutorial.slug]}
+                        alt={`${tutorial.focusKeyword.replace(/\s+drawing$/i, "")} outline drawing`}
+                        width={1448}
+                        height={1086}
+                        className="h-full w-full object-cover object-[50%_68%]"
+                        sizes="(min-width: 1280px) 90px, (min-width: 640px) 140px, 110px"
+                      />
+                    </div>
                   ) : null}
-                  <Image
-                    src={tutorial.featuredImage}
-                    alt={tutorial.featuredImageAlt}
-                    title={tutorial.featuredImageTitle}
-                    width={1448}
-                    height={1086}
-                    className="h-auto w-full rounded-2xl object-contain"
-                    sizes="90px"
-                  />
+                  <div className="aspect-[3/4] overflow-hidden bg-white">
+                    <Image
+                      src={colouredImages[tutorial.slug] ?? tutorial.featuredImage}
+                      alt={`coloured ${tutorial.focusKeyword.replace(/\s+drawing$/i, "")} flower`}
+                      title={tutorial.featuredImageTitle}
+                      width={640}
+                      height={640}
+                      unoptimized={Boolean(colouredImages[tutorial.slug])}
+                      className="h-full w-full object-cover object-center"
+                      sizes="(min-width: 1280px) 90px, (min-width: 640px) 140px, 110px"
+                    />
+                  </div>
                 </div>
-                {completed.has(tutorial.slug) ? (
-                  <span className="done-sticker" aria-label="Completed">
-                    ★ Done
-                  </span>
-                ) : null}
               </div>
               <div className="space-y-2 p-3 text-center">
                 <h3 className="heading-card !text-base capitalize">
@@ -148,6 +168,11 @@ export function FlowerPicker({ tutorials }: { tutorials: TutorialMeta[] }) {
                 <span className="meta-badge meta-badge--coral">
                   🌸 {tutorial.stepCount} steps
                 </span>
+                {completed.has(tutorial.slug) ? (
+                  <span className="done-sticker done-sticker--small" aria-label="Completed">
+                    ★ Done
+                  </span>
+                ) : null}
               </div>
             </Link>
           </article>

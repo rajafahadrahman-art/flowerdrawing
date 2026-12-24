@@ -738,6 +738,18 @@
     min-height: 2.75rem;
   }
 
+  /* Small in-flow badge under the step count; never overlays card images. */
+  .done-sticker--small {
+    position: static;
+    min-height: 1.5rem;
+    padding: 0.1rem 0.55rem;
+    font-size: 0.72rem;
+    border-width: 1.5px;
+    transform: none;
+    box-shadow: none;
+    margin-inline: auto;
+  }
+
   .step-player {
     border-width: 2px;
     background: linear-gradient(180deg, var(--color-paper), var(--color-white));
