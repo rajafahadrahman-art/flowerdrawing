@@ -17,6 +17,7 @@ import { ShapeConceptIcon } from "@/components/ui/Icons";
 import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
+import { FlowerPicker } from "@/components/home/FlowerPicker";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
 import { WorksheetActions } from "@/components/worksheets/WorksheetActions";
 import {
@@ -138,7 +139,7 @@ export default async function HomePage() {
       <JsonLd data={buildFaqJsonLd(homepageFaqs)} />
 
       {/* 1. Hero banner */}
-      <section className="border-b border-border bg-paper">
+      <section className="hero-blush border-b border-border">
         <div className="container-main py-8 lg:py-12">
           <div className="feature-frame relative overflow-hidden px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
             <div className="decoration-hide-mobile pointer-events-none absolute right-8 top-6 opacity-70">
@@ -188,6 +189,10 @@ export default async function HomePage() {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="mt-8">
+            <FlowerPicker tutorials={tutorials} />
           </div>
         </div>
       </section>

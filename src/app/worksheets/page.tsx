@@ -84,7 +84,14 @@ export default async function WorksheetsPage() {
           ]}
         />
         <div className="mx-auto max-w-[760px] text-center">
-          <h1 className="heading-display">Printable Flower Drawing Worksheets</h1>
+          <h1 className="heading-display">
+            Printable Flower Drawing <span className="heading-accent">Worksheets</span>
+          </h1>
+          <p className="mt-4">
+            <span className="meta-badge meta-badge--coral !min-h-9 !px-4 !text-sm">
+              🌸 {worksheets.length} Worksheets
+            </span>
+          </p>
           <p className="lead mt-4">
             Download free printable worksheets for beginner flower drawing practice. Each page
             includes a clear reference and space to redraw rose, tulip, sunflower, hibiscus, and

@@ -5,6 +5,7 @@ import { DrawAlongLauncher } from "@/components/draw-along/DrawAlongLauncher";
 import { PaperTape } from "@/components/decorations/PaperTape";
 import { PencilStroke } from "@/components/decorations/PencilStroke";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
+import { StepPlayer } from "@/components/tutorial/StepPlayer";
 import { Breadcrumbs } from "@/components/tutorials/Breadcrumbs";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -17,7 +18,10 @@ import {
   productForMaterial,
   productsForTutorial,
 } from "@/lib/affiliate-products";
-import { worksheetDownloadPath } from "@/lib/worksheets/resolve-worksheet";
+import {
+  worksheetDownloadPath,
+  worksheetPrintPath,
+} from "@/lib/worksheets/resolve-worksheet";
 import type { DrawingTutorial } from "@/lib/draw-along/types";
 import type {
   TutorialBody,
@@ -288,6 +292,11 @@ export function TutorialArticle({
           <div className="prose-exact max-w-[760px]">
             <h1 className="heading-display">{meta.title}</h1>
             <PencilStroke className="mt-2 mb-4" color="#F38C7A" />
+            <p className="mb-4">
+              <span className="meta-badge meta-badge--coral !min-h-9 !px-4 !text-sm">
+                🌸 {meta.stepCount} Easy Steps · {meta.difficulty} · {meta.estimatedTime}
+              </span>
+            </p>
             {body.intro.map((paragraph) => (
               <p key={paragraph}>
                 <ProseText text={paragraph} />
@@ -409,6 +418,16 @@ export function TutorialArticle({
             </p>
           ))}
         </div>
+
+        <StepPlayer
+          slug={meta.slug}
+          steps={body.steps.items}
+          worksheetPrintHref={
+            meta.worksheetPDF || meta.worksheetImage
+              ? worksheetPrintPath(meta.slug)
+              : null
+          }
+        />
 
         <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0">
