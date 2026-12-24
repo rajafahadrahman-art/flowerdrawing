@@ -3,11 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import {
+  FLOWER_PICKER_ID,
+  SELECT_CATEGORY_EVENT,
+} from "@/lib/tutorials/categories";
 
 type SkillLevel = { title: string; text: string };
 type PracticeIdea = { title: string; paragraphs: readonly string[] };
 
-const levelTones = ["easy", "beginner", "intermediate"] as const;
+const levelTones = ["beginner", "intermediate", "expert"] as const;
 const ideaTones = ["sky", "yellow", "coral", "mint", "lavender", "peach"] as const;
 const ideaLinks = [
   "/flower-drawing/daisy-drawing/",
@@ -122,6 +126,18 @@ export function SkillLevelSection({
 }) {
   const [level, setLevel] = useState("Beginner");
 
+  const openCategory = (title: string) => {
+    setLevel(title);
+    // Open this category in the "Choose a Flower to Draw" picker and
+    // bring the user up to that section.
+    window.dispatchEvent(
+      new CustomEvent<string>(SELECT_CATEGORY_EVENT, { detail: title }),
+    );
+    document
+      .getElementById(FLOWER_PICKER_ID)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <section className="skill-ideas">
       <div className="container-main">
@@ -142,7 +158,7 @@ export function SkillLevelSection({
                 key={item.title}
                 type="button"
                 aria-pressed={selected}
-                onClick={() => setLevel(item.title)}
+                onClick={() => openCategory(item.title)}
                 className={`skill-ideas__level skill-ideas__level--${levelTones[index]}${selected ? " is-selected" : ""}`}
               >
                 <span className="skill-ideas__level-icon-wrap"><LevelIcon index={index} /></span>

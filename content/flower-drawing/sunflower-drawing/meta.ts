@@ -10,7 +10,7 @@ export const meta: TutorialMeta = {
     "9 easy sunflower drawing steps, pencil sketch guidance, seed and petal techniques, outline tips and a printable practice worksheet free in this guide.",
   excerpt:
     "A sunflower is an enjoyable subject for beginners because its main structure is built from clear shapes: a round center, long petals, a sturdy stem, and broad leaves. Once these parts are placed correctly, a sunflower drawing can be developed with texture, shading, and color.",
-  difficulty: "Beginner to intermediate",
+  difficulty: "Beginner",
   estimatedTime: "8 minutes",
   stepCount: 9,
   featuredImage: "/images/flower-drawing/sunflower-drawing/sunflower-drawing.webp",

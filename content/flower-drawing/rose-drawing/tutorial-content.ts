@@ -18,7 +18,7 @@ export const roseIntro = [
 ] as const;
 
 export const roseInfo = {
-  difficulty: "Beginner",
+  difficulty: "Intermediate",
   estimatedTime: "5 - 10 minutes",
   drawingStyle: "Pencil outline with optional shading",
   mainSubject: "Rose with a stem and leaves",

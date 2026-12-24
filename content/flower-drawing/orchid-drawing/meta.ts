@@ -9,7 +9,7 @@ export const meta: TutorialMeta = {
     "Learn orchid drawing step by step with 8 easy stages, pencil tips, simple outlines, realistic details, colour ideas, and a printable worksheet.",
   excerpt:
     "An orchid drawing can look complicated at first because its petals have unusual curves and the centre has more detail than many common flowers. However, drawing becomes much easier when you build it gradually from a few simple shapes.",
-  difficulty: "Beginner",
+  difficulty: "Expert",
   estimatedTime: "7 to 9 minutes",
   stepCount: 8,
   featuredImage: "/images/flower-drawing/orchid-drawing/orchid-drawing.webp",

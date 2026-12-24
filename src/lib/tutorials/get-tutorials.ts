@@ -8,6 +8,7 @@ import { meta as roseDrawing } from "@content/flower-drawing/rose-drawing/meta";
 import { meta as sunflowerDrawing } from "@content/flower-drawing/sunflower-drawing/meta";
 import { meta as tulipDrawing } from "@content/flower-drawing/tulip-drawing/meta";
 import type { TutorialMeta } from "@/lib/tutorials/types";
+import { tutorialCategoryBySlug } from "@/lib/tutorials/categories";
 
 /** Deterministic collection order used by archive cards and previous/next navigation. */
 export const tutorialOrder = [
@@ -22,7 +23,13 @@ export const tutorialOrder = [
   "daisy-drawing",
 ] as const;
 
-const tutorialRegistry: Record<string, TutorialMeta> = {
+function withCategory(meta: TutorialMeta): TutorialMeta {
+  const difficulty = tutorialCategoryBySlug[meta.slug];
+  return difficulty ? { ...meta, difficulty } : meta;
+}
+
+const tutorialRegistry: Record<string, TutorialMeta> = Object.fromEntries(
+  Object.entries({
   [roseDrawing.slug]: roseDrawing,
   [tulipDrawing.slug]: tulipDrawing,
   [sunflowerDrawing.slug]: sunflowerDrawing,
@@ -32,7 +39,8 @@ const tutorialRegistry: Record<string, TutorialMeta> = {
   [orchidDrawing.slug]: orchidDrawing,
   [lotusDrawing.slug]: lotusDrawing,
   [daisyDrawing.slug]: daisyDrawing,
-};
+  }).map(([slug, meta]) => [slug, withCategory(meta)]),
+);
 
 function sortByCollectionOrder(tutorials: TutorialMeta[]): TutorialMeta[] {
   const rank = new Map<string, number>(tutorialOrder.map((slug, index) => [slug, index]));

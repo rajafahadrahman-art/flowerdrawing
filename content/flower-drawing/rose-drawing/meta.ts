@@ -9,7 +9,7 @@ export const meta: TutorialMeta = {
     "Rose drawing easy step-by-step guidance, simple outline techniques, pencil sketch tips, realistic details, and a free printable worksheet.",
   excerpt:
     "A rose may look complicated because its petals overlap and curl in different directions, but the basic structure is easier to understand when you draw it one layer at a time.",
-  difficulty: "Beginner",
+  difficulty: "Intermediate",
   estimatedTime: "5 - 10 minutes",
   stepCount: 9,
   featuredImage: "/images/flower-drawing/rose-drawing/rose-drawing.webp",

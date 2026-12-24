@@ -8,7 +8,7 @@ export const lilyIntro = [
 ] as const;
 
 export const lilyInfo = {
-  difficulty: "Beginner",
+  difficulty: "Intermediate",
   estimatedTime: "10–15 minutes",
   drawingStyle: "Pencil outline with optional shading and colour",
   mainSubject: "Open lily flower with stem and leaves",

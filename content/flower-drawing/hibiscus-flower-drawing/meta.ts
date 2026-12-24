@@ -9,7 +9,7 @@ export const meta: TutorialMeta = {
     "Learn hibiscus flower drawing with easy visual steps, outline guidance, realistic pencil techniques, coloring tips, and a printable practice worksheet.",
   excerpt:
     "A hibiscus is one of the most recognizable flowers to sketch because of its wide petals, trumpet-like shape, and long stamen extending from the center. Although the bloom contains several details, a hibiscus flower drawing becomes much easier when you first understand its main shapes.",
-  difficulty: "Beginner to intermediate",
+  difficulty: "Expert",
   estimatedTime: "25–35 minutes",
   stepCount: 9,
   featuredImage:

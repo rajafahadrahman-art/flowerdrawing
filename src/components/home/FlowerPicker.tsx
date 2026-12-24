@@ -2,8 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import type { TutorialMeta } from "@/lib/tutorials/types";
+import {
+  FLOWER_PICKER_ID,
+  SELECT_CATEGORY_EVENT,
+  tutorialCategories,
+} from "@/lib/tutorials/categories";
 
 /**
  * Outline (last line-drawing step) shown beside the finished featured image,
@@ -58,15 +63,25 @@ const cardTones = [
 /**
  * "Choose a Flower to Draw" picker strip for the homepage hero.
  * Uses only the existing tutorial data, images and links — no new content.
- * Filter labels come from the real difficulty values in the tutorial data.
+ * Filters are the three tutorial categories: Beginner / Intermediate / Expert.
+ * Clicking a skill-level card below fires SELECT_CATEGORY_EVENT, which opens
+ * that category here while the card scrolls the user up to this section.
  */
 export function FlowerPicker({ tutorials }: { tutorials: TutorialMeta[] }) {
-  const filters = useMemo(() => {
-    const values = Array.from(new Set(tutorials.map((t) => t.difficulty)));
-    return ["All Flowers", ...values] as const;
-  }, [tutorials]);
+  const filters = ["All Flowers", ...tutorialCategories] as const;
 
   const [filter, setFilter] = useState<string>("All Flowers");
+
+  useEffect(() => {
+    const onSelectCategory = (event: Event) => {
+      const category = (event as CustomEvent<string>).detail;
+      if ((tutorialCategories as readonly string[]).includes(category)) {
+        setFilter(category);
+      }
+    };
+    window.addEventListener(SELECT_CATEGORY_EVENT, onSelectCategory);
+    return () => window.removeEventListener(SELECT_CATEGORY_EVENT, onSelectCategory);
+  }, []);
   const [completed, setCompleted] = useState<ReadonlySet<string>>(new Set());
 
   useEffect(() => {
@@ -89,7 +104,7 @@ export function FlowerPicker({ tutorials }: { tutorials: TutorialMeta[] }) {
       : tutorials.filter((tutorial) => tutorial.difficulty === filter);
 
   return (
-    <div className="flower-picker" aria-label="Choose a Flower to Draw">
+    <div id={FLOWER_PICKER_ID} className="flower-picker" aria-label="Choose a Flower to Draw">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="heading-section">

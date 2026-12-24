@@ -297,15 +297,15 @@ export const worksheetIncludes = [
 
 export const skillLevels = [
   {
-    title: "Easy",
+    title: "Beginner",
     text: "Each flower step by step drawing uses clear outlines and a short sequence that beginners can follow at their own pace.",
   },
   {
-    title: "Beginner",
-    text: "Beginner tutorials introduce overlapping petals, leaves, stems, and light details while keeping the process manageable.",
+    title: "Intermediate",
+    text: "Intermediate tutorials introduce overlapping petals, leaves, stems, and light details while keeping the process manageable.",
   },
   {
-    title: "Intermediate",
+    title: "Expert",
     text: "These drawings may include more petals, angled views, layered forms, pencil shading, or a complete flower plant.",
   },
 ] as const;

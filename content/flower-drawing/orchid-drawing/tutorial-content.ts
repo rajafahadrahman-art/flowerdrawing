@@ -9,7 +9,7 @@ export const orchidIntro = [
 ] as const;
 
 export const orchidInfo = {
-  difficulty: "Beginner",
+  difficulty: "Expert",
   estimatedTime: "7 to 9 minutes",
   numberOfSteps: "8",
   drawingStyle: "Pencil outline with optional shading",

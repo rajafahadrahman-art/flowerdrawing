@@ -9,7 +9,7 @@ export const meta: TutorialMeta = {
     "Learn peony drawing step by step with 8 easy stages, simple pencil techniques, realistic petal tips, outline ideas, and a printable worksheet.",
   excerpt:
     "A peony is made from many overlapping petals, which can make it look difficult to sketch at first. The easiest way to create a peony drawing is not to draw every petal separately from the beginning. Instead, start with the compact centre and gradually build larger layers around it.",
-  difficulty: "Beginner",
+  difficulty: "Expert",
   estimatedTime: "Around 15 minutes",
   stepCount: 8,
   featuredImage: "/images/flower-drawing/peony-drawing/peony-drawing.webp",
