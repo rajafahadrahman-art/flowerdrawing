@@ -176,7 +176,7 @@ export default async function HomePage() {
 
       {/* 2. Main introduction */}
       <Section>
-        <div className="container-prose prose-exact mx-auto max-w-[760px]">
+        <div className="container-prose prose-exact home-intro-card mx-auto max-w-[860px]">
           <p>
             This collection is made for beginners, students, kids, and anyone who wants to enjoy
             drawing flowers without feeling overwhelmed. You can start with a basic flower drawing,
@@ -208,7 +208,7 @@ export default async function HomePage() {
       <Section id="explore-easy-flower-drawing-tutorial" tone="sky">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div className="prose-exact">
-            <h2 className="heading-section">Explore Easy Flower Drawing Tutorial</h2>
+            <h2 className="heading-section heading-accent">Explore Easy Flower Drawing Tutorial</h2>
             <p>
               An easy drawing of a flower usually begins with familiar shapes such as circles,
               ovals, curved lines, and soft pointed forms. These shapes create the center, petals,
@@ -331,7 +331,7 @@ export default async function HomePage() {
         <div className="feature-frame mx-auto grid max-w-[960px] overflow-hidden lg:grid-cols-[1fr_0.35fr]">
           <div className="prose-exact bg-white p-6 sm:p-8">
             <div className="mb-2 flex items-start justify-between gap-4">
-              <h2 className="heading-section">Flower Drawing for Beginners</h2>
+              <h2 className="heading-section heading-accent">Flower Drawing for Beginners</h2>
               <span className="decoration-hide-mobile shrink-0 opacity-80">
                 <ColoredPencils className="h-10 w-16" />
               </span>
@@ -346,7 +346,7 @@ export default async function HomePage() {
               the way the stem connects to the bloom.
             </p>
             <p>Use these simple habits while practicing:</p>
-            <ul className="checklist">
+            <ul className="pastel-rows">
               {beginnerHabits.map((habit) => (
                 <li key={habit}>{habit}</li>
               ))}
@@ -470,7 +470,7 @@ export default async function HomePage() {
       <Section id="sketching-flowers-with-pencil">
         <div className="graphite-paper mx-auto max-w-[860px] overflow-hidden rounded-[1.4rem] border border-border p-6 shadow-[var(--shadow-card)] sm:p-8">
           <div className="prose-exact rounded-[1.1rem] border border-border bg-lavender-light/50 p-5 sm:p-6">
-            <h2 className="heading-section">Sketching Flowers with Pencil</h2>
+            <h2 className="heading-section heading-accent">Sketching Flowers with Pencil</h2>
             <p>
               Pencil is a flexible choice for drawing because it allows you to build the image
               gradually.
@@ -485,7 +485,7 @@ export default async function HomePage() {
               lighter areas.
             </p>
             <p>For a beginner-friendly pencil drawing, keep the shading simple. You can use:</p>
-            <ul>
+            <ul className="pastel-rows">
               {pencilTechniques.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -525,7 +525,7 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="prose-exact">
-            <h2 className="heading-section">Download Worksheets for Practice</h2>
+            <h2 className="heading-section heading-accent">Download Worksheets for Practice</h2>
             <p>
               These flowers for drawing worksheets provide clear reference pictures, tracing
               outlines, and blank areas for independent practice.
@@ -534,7 +534,7 @@ export default async function HomePage() {
               Our downloadable flower drawing worksheets are designed to support hands-on practice.
               Each worksheet include:
             </p>
-            <ul>
+            <ul className="pastel-rows">
               {worksheetIncludes.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -585,7 +585,7 @@ export default async function HomePage() {
         <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0">
         <div className="mb-8 max-w-[760px]">
-          <h2 className="heading-section">Explore More Easy Flowers Drawing Ideas</h2>
+          <h2 className="heading-section heading-accent">Explore More Easy Flowers Drawing Ideas</h2>
           <p className="mt-4">
             Browse our growing collection of individual flower tutorials. Each post focuses on one
             flower and includes a finished reference, visual drawing steps, simple instructions,
@@ -663,7 +663,7 @@ export default async function HomePage() {
       {/* 13. FAQs */}
       <Section id="faq" tone="lavender">
         <div className="mx-auto mb-8 max-w-[760px]">
-          <h2 className="heading-section">Frequently Asked Questions</h2>
+          <h2 className="heading-section heading-accent">Frequently Asked Questions</h2>
         </div>
         <div className="mx-auto max-w-[860px]">
           <FaqAccordion items={homepageFaqs} idPrefix="home-faq" />

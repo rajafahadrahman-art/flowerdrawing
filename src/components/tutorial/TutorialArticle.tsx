@@ -7,6 +7,7 @@ import { PencilStroke } from "@/components/decorations/PencilStroke";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
 import { DrawingTips } from "@/components/tutorial/DrawingTips";
 import { OutlineStyles } from "@/components/tutorial/OutlineStyles";
+import { RestyledProseSection } from "@/components/tutorial/RestyledProseSection";
 import { StepPlayer } from "@/components/tutorial/StepPlayer";
 import { Breadcrumbs } from "@/components/tutorials/Breadcrumbs";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
@@ -82,22 +83,6 @@ function sectionTone(
   return tone;
 }
 
-function renderClosing(closing?: string | string[]) {
-  if (!closing) return null;
-  if (typeof closing === "string") {
-    return (
-      <p>
-        <ProseText text={closing} />
-      </p>
-    );
-  }
-  return closing.map((paragraph) => (
-    <p key={paragraph}>
-      <ProseText text={paragraph} />
-    </p>
-  ));
-}
-
 function ProseList({
   items,
   ordered = false,
@@ -148,12 +133,6 @@ function ProseSectionBlock({
     detailed?: TutorialStepImage;
   };
 }) {
-  const cardTone =
-    section.cardVariant === "mistake"
-      ? (cardIndex: number) =>
-          cardIndex % 2 === 0 ? "surface-card--coral" : "surface-card--peach"
-      : () => "surface-card";
-
   const tone = section.tone
     ? sectionTone(section.tone)
     : index % 2 === 0
@@ -208,82 +187,13 @@ function ProseSectionBlock({
   }
 
   return (
-    <Section id={section.id} tone={tone}>
-      <div className="mx-auto max-w-[760px] prose-exact">
-        {section.checklist ? (
-          <div className="surface-card surface-card--yellow border border-yellow p-6 sm:p-8">
-            <h2 className="heading-section toc-target">{section.title}</h2>
-            {section.intro?.map((paragraph) => (
-              <p key={paragraph}>
-                <ProseText text={paragraph} />
-              </p>
-            ))}
-            {section.paragraphs?.map((paragraph) => (
-              <p key={paragraph}>
-                <ProseText text={paragraph} />
-              </p>
-            ))}
-            <ul className="checklist">
-              {section.checklist.map((item) => (
-                <li key={item}>
-                  <ProseText text={item} />
-                </li>
-              ))}
-            </ul>
-            {renderClosing(section.closing)}
-          </div>
-        ) : (
-          <>
-            <h2 className="heading-section toc-target">{section.title}</h2>
-            {section.intro?.map((paragraph) => (
-              <p key={paragraph}>
-                <ProseText text={paragraph} />
-              </p>
-            ))}
-            {section.paragraphs?.map((paragraph) => (
-              <p key={paragraph}>
-                <ProseText text={paragraph} />
-              </p>
-            ))}
-            {section.bullets ? (
-              <ProseList items={section.bullets} ordered={section.ordered} />
-            ) : null}
-            {section.cards ? (
-              <div className="mt-6 space-y-4">
-                {section.cards.map((card, cardIndex) => (
-                  <div
-                    key={card.id}
-                    id={card.id}
-                    className={`surface-card toc-target p-5 ${cardTone(cardIndex)}`}
-                  >
-                    <h3 className="heading-card">{card.title}</h3>
-                    {card.text ? (
-                      <p>
-                        <ProseText text={card.text} />
-                      </p>
-                    ) : null}
-                    {card.bullets && card.bullets.length > 0 ? (
-                      <ul>
-                        {card.bullets.map((item) => (
-                          <li key={item}>
-                            <ProseText text={item} />
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                    {card.closing ? (
-                      <p>
-                        <ProseText text={card.closing} />
-                      </p>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-            ) : null}
-            {renderClosing(section.closing)}
-          </>
-        )}
-      </div>
+    <Section id={section.id} tone={tone} className="restyled-band">
+      <RestyledProseSection
+        section={section}
+        slug={slug}
+        flowerName={flowerNameBySlug[slug] ?? "Flower"}
+        colouredSrc={colouredFlowerImage(slug)}
+      />
     </Section>
   );
 }
@@ -649,7 +559,7 @@ export function TutorialArticle({
 
         {related.length > 0 ? (
           <div className="mx-auto mt-12 max-w-[1240px]">
-            <h2 className="heading-section text-center">Related Tutorials</h2>
+            <h2 className="heading-section heading-accent heading-accent--center text-center">Related Tutorials</h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
               {related.slice(0, 3).map((tutorial) => (
                 <TutorialCard key={tutorial.slug} tutorial={tutorial} />

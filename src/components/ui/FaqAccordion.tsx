@@ -67,7 +67,7 @@ export function FaqAccordion({ items, idPrefix = "faq" }: FaqAccordionProps) {
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              className={`border-t border-border px-5 text-muted transition-[padding,opacity] duration-200 ${
+              className={`border-t border-border px-5 text-[#26324a] transition-[padding,opacity] duration-200 ${
                 isOpen
                   ? "bg-yellow-light/40 py-4 opacity-100"
                   : "pointer-events-none max-h-0 overflow-hidden border-t-0 py-0 opacity-0"

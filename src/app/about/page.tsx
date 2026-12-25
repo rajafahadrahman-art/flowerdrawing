@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { AffiliateProducts } from "@/components/affiliate/AffiliateProducts";
 import { ImportantPageNav } from "@/components/ui/ImportantPageNav";
@@ -34,8 +35,17 @@ export default function AboutPage() {
       />
       <Section tone="paper">
         <div className="mx-auto max-w-[760px]">
-          <div className="surface-card p-6 sm:p-8">
-            <h1 className="heading-display">About FlowerDrawings.org</h1>
+          <div className="surface-card relative overflow-hidden bg-gradient-to-br from-[#fff0f2] via-white to-[#effaf1] p-6 sm:p-8">
+            <Image
+              src="/images/home/flower-mascot.svg"
+              alt=""
+              width={640}
+              height={604}
+              unoptimized
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-4 -top-4 w-28 opacity-90 sm:w-36"
+            />
+            <h1 className="heading-display heading-accent relative">About FlowerDrawings.org</h1>
             <div className="prose-exact mt-6">
               <p>
                 FlowerDrawings.org provides beginner-friendly flower drawing tutorials and printable
