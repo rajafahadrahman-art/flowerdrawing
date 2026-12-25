@@ -57,7 +57,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="group relative inline-flex min-h-11 items-center px-3 text-sm font-medium text-ink/85 transition hover:text-ink"
+              className="group relative inline-flex min-h-12 items-center rounded-full px-3.5 text-[0.95rem] font-semibold text-ink/85 transition hover:bg-sky-light hover:text-ink"
             >
               {link.label}
               <span
@@ -68,11 +68,11 @@ export function Header() {
           ))}
           <Link
             href="/tools/draw-along/"
-            className="btn btn-sky ml-2 !min-h-10 !px-4 !text-sm"
+            className="btn btn-sky ml-2 !min-h-11 !px-5"
           >
             Draw Along
           </Link>
-          <Link href="/worksheets/" className="btn btn-download ml-1.5 !min-h-10 !px-4 !text-sm">
+          <Link href="/worksheets/" className="btn btn-download ml-1.5 !min-h-11 !px-5">
             Worksheets
           </Link>
         </nav>
@@ -98,7 +98,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-11 items-center rounded-xl px-3 text-base font-medium hover:bg-sky-light"
+                className="inline-flex min-h-12 items-center rounded-2xl px-4 text-lg font-semibold hover:bg-sky-light"
                 onClick={() => setOpen(false)}
               >
                 {link.label}

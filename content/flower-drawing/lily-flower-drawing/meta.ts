@@ -9,7 +9,7 @@ export const meta: TutorialMeta = {
     "Learn how to draw a lily flower drawing step by step with eight simple stages, beginner tips, pencil shading ideas, colouring guidance and free printable worksheet.",
   excerpt:
     "A lily may look detailed because of its curved petals, long stamens, and narrow leaves, but the flower becomes much easier to draw when you separate it into basic shapes. This beginner-friendly lily flower drawing tutorial will guide you through the complete process, from the first light guidelines to the final outline and optional colour.",
-  difficulty: "Beginner",
+  difficulty: "Intermediate",
   estimatedTime: "10–15 minutes",
   stepCount: 8,
   featuredImage:

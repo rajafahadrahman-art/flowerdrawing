@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ProductCard } from "@/components/affiliate/ProductCard";
 import type { AffiliateProduct } from "@/lib/affiliate-products";
@@ -11,8 +12,9 @@ type ShopThisSliderProps = {
 };
 
 /**
- * Manual Shop This slider, like drawinging.com: previous/next arrows,
- * scroll-snap track (swipeable), and dots below. No autoplay.
+ * "My Art Basket" Shop This carousel (Design B): woven basket strip with a
+ * basket-of-brushes panel and hanging tag on the left, swipeable product
+ * cards, white circle arrows at the sides. No autoplay, no dots.
  */
 export function ShopThisSlider({
   products,
@@ -53,102 +55,95 @@ export function ShopThisSlider({
 
   const cardBasis =
     variant === "mid"
-      ? "flex-[0_0_68%] sm:flex-[0_0_calc((100%-2rem)/3)]"
-      : "flex-[0_0_68%] sm:flex-[0_0_calc((100%-2rem)/3)] lg:flex-[0_0_calc((100%-3rem)/4)]";
+      ? "flex-[0_0_72%] sm:flex-[0_0_calc((100%-1rem)/2)]"
+      : "flex-[0_0_72%] sm:flex-[0_0_calc((100%-1rem)/2)] lg:flex-[0_0_calc((100%-2rem)/3)]";
 
   const arrowClass =
-    "flex h-11 w-11 shrink-0 items-center justify-center self-center rounded-full border border-border bg-white text-ink shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0";
+    "shop-basket__arrow flex h-11 w-11 shrink-0 items-center justify-center self-center rounded-full bg-white text-ink shadow-[var(--shadow-card)] transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0";
 
   return (
-    <div className="min-w-0">
-      <div className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-3 sm:gap-4">
-      <button
-        type="button"
-        aria-label="Previous products"
-        aria-controls={trackId}
-        disabled={page <= 0}
-        onClick={() => scrollToPage(page - 1)}
-        className={arrowClass}
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          className="h-6 w-6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m14.5 5.5-6 6.5 6 6.5" />
-        </svg>
-      </button>
+    <div className={`shop-basket shop-basket--${variant}`}>
+      <div className="shop-basket__panel" aria-hidden="true">
+        <Image
+          src="/images/home/art-basket.svg"
+          alt=""
+          width={583}
+          height={640}
+          unoptimized
+          className="shop-basket__illustration"
+          sizes="(max-width: 1024px) 150px, 200px"
+        />
+        <span className="shop-basket__tag">
+          My Art
+          <br />
+          Basket
+          <span className="shop-basket__tag-heart">♥</span>
+        </span>
+      </div>
 
-      <div
-        ref={trackRef}
-        id={trackId}
-        onScroll={() => requestAnimationFrame(update)}
-        className="flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-4 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {products.map((product, index) => (
-          <div
-            key={product.id}
-            className={`min-w-0 shrink-0 snap-start ${cardBasis}`}
+      <div className="shop-basket__carousel">
+        <button
+          type="button"
+          aria-label="Previous products"
+          aria-controls={trackId}
+          disabled={page <= 0}
+          onClick={() => scrollToPage(page - 1)}
+          className={arrowClass}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           >
-            <ProductCard product={product} index={index} slider />
-          </div>
-        ))}
-      </div>
+            <path d="m14.5 5.5-6 6.5 6 6.5" />
+          </svg>
+        </button>
 
-      <button
-        type="button"
-        aria-label="Next products"
-        aria-controls={trackId}
-        disabled={page >= pageCount - 1}
-        onClick={() => scrollToPage(page + 1)}
-        className={arrowClass}
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          className="h-6 w-6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m9.5 5.5 6 6.5-6 6.5" />
-        </svg>
-      </button>
-      </div>
-
-      {pageCount > 1 ? (
         <div
-          className="mt-1 flex items-center justify-center gap-2"
-          aria-label="Product slider pages"
+          ref={trackRef}
+          id={trackId}
+          onScroll={() => requestAnimationFrame(update)}
+          className="shop-basket__track"
         >
-          {Array.from({ length: pageCount }, (_, index) => (
-            <button
-              key={index}
-              type="button"
-              aria-label={`Go to product page ${index + 1}`}
-              aria-current={index === page ? "true" : undefined}
-              onClick={() => scrollToPage(index)}
-              className="flex h-6 w-6 items-center justify-center rounded-full"
+          {products.map((product, index) => (
+            <div
+              key={product.id}
+              className={`min-w-0 shrink-0 snap-start ${cardBasis}`}
             >
-              <span
-                aria-hidden="true"
-                className={`block h-2.5 w-2.5 rounded-full transition-colors ${
-                  index === page
-                    ? "bg-coral-dark"
-                    : "bg-[#d9c8a9] hover:bg-muted"
-                }`}
-              />
-            </button>
+              <ProductCard product={product} index={index} slider />
+            </div>
           ))}
         </div>
-      ) : null}
+
+        <button
+          type="button"
+          aria-label="Next products"
+          aria-controls={trackId}
+          disabled={page >= pageCount - 1}
+          onClick={() => scrollToPage(page + 1)}
+          className={arrowClass}
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m9.5 5.5 6 6.5-6 6.5" />
+          </svg>
+        </button>
+      </div>
+
+      <span className="shop-basket__weave" aria-hidden="true" />
     </div>
   );
 }

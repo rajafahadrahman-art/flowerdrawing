@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { PinterestFollowCta } from "@/components/layout/PinterestFollowCta";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { BackToTop } from "@/components/ui/BackToTop";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main-content">{children}</main>
         <PinterestFollowCta />
         <Footer />
+        <MobileBottomNav />
         <BackToTop />
       </body>
     </html>

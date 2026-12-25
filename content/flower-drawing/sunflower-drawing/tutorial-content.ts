@@ -29,7 +29,7 @@ export const sunflowerAnatomyClosing = [
 ] as const;
 
 export const sunflowerInfo = {
-  difficulty: "Beginner to intermediate",
+  difficulty: "Beginner",
   estimatedTime: "8 minutes",
   numberOfSteps: "9",
   mainTools: "Pencil, eraser, paper and sharpener",

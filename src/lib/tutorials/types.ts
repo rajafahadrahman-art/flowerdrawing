@@ -1,8 +1,4 @@
-export type TutorialDifficulty =
-  | "Easy"
-  | "Beginner"
-  | "Intermediate"
-  | "Beginner to intermediate";
+export type TutorialDifficulty = "Beginner" | "Intermediate" | "Expert";
 
 export type TutorialFaq = {
   question: string;

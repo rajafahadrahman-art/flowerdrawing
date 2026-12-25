@@ -8,7 +8,7 @@ export const hibiscusIntro = [
 ] as const;
 
 export const hibiscusInfo = {
-  difficulty: "Beginner to intermediate",
+  difficulty: "Expert",
   estimatedTime: "25–35 minutes",
   mainTools: "Pencil, eraser, paper, and sharpener",
   optionalTools: "Fineliner, colored pencils, or markers",

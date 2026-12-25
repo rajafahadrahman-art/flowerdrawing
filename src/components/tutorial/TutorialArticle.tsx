@@ -5,6 +5,9 @@ import { DrawAlongLauncher } from "@/components/draw-along/DrawAlongLauncher";
 import { PaperTape } from "@/components/decorations/PaperTape";
 import { PencilStroke } from "@/components/decorations/PencilStroke";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
+import { DrawingTips } from "@/components/tutorial/DrawingTips";
+import { OutlineStyles } from "@/components/tutorial/OutlineStyles";
+import { StepPlayer } from "@/components/tutorial/StepPlayer";
 import { Breadcrumbs } from "@/components/tutorials/Breadcrumbs";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -17,12 +20,16 @@ import {
   productForMaterial,
   productsForTutorial,
 } from "@/lib/affiliate-products";
-import { worksheetDownloadPath } from "@/lib/worksheets/resolve-worksheet";
+import {
+  worksheetDownloadPath,
+  worksheetPrintPath,
+} from "@/lib/worksheets/resolve-worksheet";
 import type { DrawingTutorial } from "@/lib/draw-along/types";
 import type {
   TutorialBody,
   TutorialProseSection,
   TutorialSectionTone,
+  TutorialStepImage,
 } from "@/lib/tutorials/body-types";
 import type { TutorialMeta } from "@/lib/tutorials/types";
 
@@ -110,12 +117,36 @@ function ProseList({
   );
 }
 
+
+const flowerNameBySlug: Record<string, string> = {
+  "rose-drawing": "Rose",
+  "tulip-drawing": "Tulip",
+  "sunflower-drawing": "Sunflower",
+  "hibiscus-flower-drawing": "Hibiscus",
+  "lily-flower-drawing": "Lily",
+  "peony-drawing": "Peony",
+  "orchid-drawing": "Orchid",
+  "lotus-flower-drawing": "Lotus",
+  "daisy-drawing": "Daisy",
+};
+
+function colouredFlowerImage(slug: string) {
+  return `/images/flower-drawing/${slug}/${slug}-coloured.svg`;
+}
+
 function ProseSectionBlock({
   section,
   index,
+  slug,
+  outlineImages,
 }: {
   section: TutorialProseSection;
   index: number;
+  slug: string;
+  outlineImages?: {
+    minimal?: TutorialStepImage;
+    detailed?: TutorialStepImage;
+  };
 }) {
   const cardTone =
     section.cardVariant === "mistake"
@@ -128,6 +159,53 @@ function ProseSectionBlock({
     : index % 2 === 0
       ? "surface"
       : "default";
+
+  const isOutlineStyles =
+    section.cardVariant === "outline" && section.cards?.length === 2;
+  if (isOutlineStyles) {
+    return (
+      <Section id={section.id} className="outline-styles-band">
+        <OutlineStyles
+          section={section}
+          flowerName={flowerNameBySlug[slug] ?? "Flower"}
+          minimalImage={outlineImages?.minimal}
+          detailedImage={outlineImages?.detailed}
+        />
+      </Section>
+    );
+  }
+
+  const isTipsSection = /tips/i.test(section.title) && !section.cards;
+  if (isTipsSection) {
+    const flowerName = flowerNameBySlug[slug];
+    const highlightWord =
+      flowerName && section.title.toLowerCase().includes(flowerName.toLowerCase())
+        ? flowerName
+        : section.title.toLowerCase().includes("flower")
+          ? "Flower"
+          : section.title.split(" ")[0];
+    return (
+      <Section className="drawing-tips-band">
+        <DrawingTips
+          id={section.id}
+          title={section.title}
+          highlightWord={highlightWord}
+          illustrationSrc={colouredFlowerImage(slug)}
+          illustrationAlt={`coloured ${flowerName?.toLowerCase() ?? "flower"} flower drawing`}
+          intro={[...(section.intro ?? []), ...(section.paragraphs ?? [])]}
+          tips={section.checklist ?? section.bullets ?? []}
+          closing={
+            section.closing
+              ? Array.isArray(section.closing)
+                ? section.closing
+                : [section.closing]
+              : []
+          }
+          storageKey={`${slug}:${section.id}`}
+        />
+      </Section>
+    );
+  }
 
   return (
     <Section id={section.id} tone={tone}>
@@ -220,6 +298,13 @@ export function TutorialArticle({
 }: TutorialArticleProps) {
   const affiliate = productsForTutorial(meta.slug);
   const midStepIndex = Math.ceil(body.steps.items.length / 2);
+  const cleanOutlineStep =
+    body.steps.items.find((step) => /clean.*outline/i.test(step.title)) ??
+    body.steps.items[body.steps.items.length - 2];
+  const outlineImages = {
+    minimal: cleanOutlineStep?.image,
+    detailed: body.steps.items[body.steps.items.length - 1]?.image,
+  };
 
   const renderStep = (
     step: (typeof body.steps.items)[number],
@@ -288,6 +373,11 @@ export function TutorialArticle({
           <div className="prose-exact max-w-[760px]">
             <h1 className="heading-display">{meta.title}</h1>
             <PencilStroke className="mt-2 mb-4" color="#F38C7A" />
+            <p className="mb-4">
+              <span className="meta-badge meta-badge--coral !min-h-9 !px-4 !text-sm">
+                🌸 {meta.stepCount} Easy Steps · {meta.difficulty} · {meta.estimatedTime}
+              </span>
+            </p>
             {body.intro.map((paragraph) => (
               <p key={paragraph}>
                 <ProseText text={paragraph} />
@@ -313,6 +403,18 @@ export function TutorialArticle({
           </div>
         </div>
 
+        <div className="mt-10">
+          <StepPlayer
+            slug={meta.slug}
+            steps={body.steps.items}
+            worksheetPrintHref={
+              meta.worksheetPDF || meta.worksheetImage
+                ? worksheetPrintPath(meta.slug)
+                : null
+            }
+          />
+        </div>
+
         {drawAlong ? (
           <div className="mx-auto mt-8 max-w-[860px]">
             <DrawAlongLauncher tutorial={drawAlong} />
@@ -325,7 +427,7 @@ export function TutorialArticle({
       </Section>
 
       {body.preInfoSections?.map((section, index) => (
-        <ProseSectionBlock key={section.id} section={section} index={index} />
+        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} outlineImages={outlineImages} />
       ))}
 
       <Section id={body.info.id} tone="paper">
@@ -397,7 +499,7 @@ export function TutorialArticle({
       />
 
       {body.preStepSections?.map((section, index) => (
-        <ProseSectionBlock key={section.id} section={section} index={index} />
+        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} outlineImages={outlineImages} />
       ))}
 
       <Section id={body.steps.id}>
@@ -448,7 +550,7 @@ export function TutorialArticle({
       </Section>
 
       {body.sections.map((section, index) => (
-        <ProseSectionBlock key={section.id} section={section} index={index} />
+        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} outlineImages={outlineImages} />
       ))}
 
       <AffiliateProducts

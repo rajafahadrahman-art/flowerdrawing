@@ -23,7 +23,7 @@ export const peonyBeforeClosing =
   "You do not need to count individual petals. The goal is to create the impression of a full, layered flower.";
 
 export const peonyInfo = {
-  difficulty: "Beginner",
+  difficulty: "Expert",
   estimatedTime: "Around 15 minutes",
   numberOfSteps: "8",
   drawingStyle: "Pencil outline with optional shading",

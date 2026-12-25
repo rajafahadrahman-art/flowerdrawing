@@ -4,18 +4,33 @@ import {
   type AffiliateProduct,
 } from "@/lib/affiliate-products";
 
-const cardTones = [
-  "surface-card--sky",
-  "surface-card--yellow",
-  "surface-card--coral",
-  "surface-card--mint",
-  "surface-card--lavender",
-  "surface-card--peach",
-] as const;
+function CartIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6" />
+      <circle cx="10" cy="20.4" r="1.3" fill="currentColor" stroke="none" />
+      <circle cx="17.5" cy="20.4" r="1.3" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
+/**
+ * Product card in the "My Art Basket" shop style (Design B): white rounded
+ * card, coral approximate-price badge, price pill, rating stars where the
+ * data has them, and a full-width coral SHOP button. Product name, price,
+ * rating and affiliate link come from the data unchanged.
+ */
 export function ProductCard({
   product,
-  index,
   compact = false,
   slider = false,
 }: {
@@ -25,18 +40,20 @@ export function ProductCard({
   slider?: boolean;
 }) {
   return (
-    <article
-      className={`surface-card surface-card--hover flex h-full flex-col overflow-hidden ${
-        compact || slider ? "bg-white" : cardTones[index % cardTones.length]
-      } ${slider ? "text-center" : ""}`}
-    >
+    <article className="shop-card">
+      {product.price ? (
+        <span className="shop-card__price-badge" aria-hidden="true">
+          <span className="shop-card__price-badge-label">Approx.</span>
+          <span className="shop-card__price-badge-value">{product.price}</span>
+        </span>
+      ) : null}
       {product.image ? (
         <a
           href={affiliateUrl(product.asin)}
           target="_blank"
           rel="sponsored nofollow noopener"
           aria-label={`Shop ${product.name} on Amazon`}
-          className={`block bg-white ${slider ? "p-3" : "border-b border-border p-4"}`}
+          className="shop-card__image-link"
         >
           <Image
             src={product.image}
@@ -44,51 +61,34 @@ export function ProductCard({
             width={400}
             height={400}
             loading="lazy"
-            className={`mx-auto aspect-square h-auto w-full object-contain ${
-              slider
-                ? "max-w-[210px]"
-                : compact
-                  ? "max-w-[200px]"
-                  : "max-w-[280px]"
-            }`}
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+            className="shop-card__image"
+            sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 320px"
           />
         </a>
       ) : null}
-      <div
-        className={`flex flex-1 flex-col gap-2.5 ${
-          slider ? "items-center p-4 pt-1" : compact ? "p-4" : "p-5"
-        }`}
-      >
-        <h3 className={slider ? "text-base font-semibold leading-snug" : "heading-card"}>
-          {product.name}
-        </h3>
+      <div className="shop-card__body">
+        <h3 className="heading-card shop-card__name">{product.name}</h3>
         {!compact && !slider ? <p className="text-muted">{product.benefit}</p> : null}
-        {product.price || product.rating ? (
-          <p
-            className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-sm ${
-              slider ? "justify-center" : ""
-            }`}
-          >
-            {product.price ? (
-              <span className="font-semibold">Approx. {product.price}</span>
-            ) : null}
-            {product.rating ? (
-              <span className="text-muted">★ {product.rating}</span>
-            ) : null}
+        {product.price ? (
+          <p className="shop-card__price-pill">Approx. {product.price}</p>
+        ) : null}
+        {product.rating ? (
+          <p className="shop-card__rating">
+            <span className="shop-card__stars" aria-hidden="true">
+              ★★★★★
+            </span>{" "}
+            {product.rating}
           </p>
         ) : null}
         <a
           href={affiliateUrl(product.asin)}
           target="_blank"
           rel="sponsored nofollow noopener"
-          className={`btn btn-primary mt-auto ${
-            slider
-              ? "self-center rounded-full px-8 py-2.5 text-sm font-bold uppercase tracking-[0.08em]"
-              : "self-start"
-          }`}
+          aria-label={`Shop ${product.name} on Amazon`}
+          className="shop-card__shop"
         >
-          {slider ? "Shop" : "Shop Now"}
+          Shop
+          <CartIcon className="shop-card__cart" />
         </a>
       </div>
     </article>

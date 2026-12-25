@@ -9,7 +9,6 @@ import { FlowerDoodle } from "@/components/decorations/FlowerDoodle";
 import { PaintDots } from "@/components/decorations/PaintDots";
 import { PaperTape } from "@/components/decorations/PaperTape";
 import { PencilStroke } from "@/components/decorations/PencilStroke";
-import { StarDoodle } from "@/components/decorations/StarDoodle";
 import { AboutAuthor } from "@/components/ui/AboutAuthor";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
@@ -17,6 +16,9 @@ import { ShapeConceptIcon } from "@/components/ui/Icons";
 import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
+import { FlowerPicker } from "@/components/home/FlowerPicker";
+import { PracticeIdeasSection, SkillLevelSection } from "@/components/home/SkillIdeasSection";
+import { DrawingTips } from "@/components/tutorial/DrawingTips";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
 import { WorksheetActions } from "@/components/worksheets/WorksheetActions";
 import {
@@ -88,15 +90,6 @@ const stepCardTones = [
   "surface-card--paper",
 ] as const;
 
-const ideaCardTones = [
-  "surface-card--sky",
-  "surface-card--yellow",
-  "surface-card--coral",
-  "surface-card--mint",
-  "surface-card--lavender",
-  "surface-card--peach",
-] as const;
-
 const shapeIcons = [
   "shape",
   "proportion",
@@ -104,21 +97,6 @@ const shapeIcons = [
   "line",
   "texture",
   "shadow",
-] as const;
-
-const shapeCardTones = [
-  "surface-card--sky",
-  "surface-card--mint",
-  "surface-card--coral",
-  "surface-card--yellow",
-  "surface-card--lavender",
-  "surface-card--peach",
-] as const;
-
-const skillCardTones = [
-  "surface-card--mint",
-  "surface-card--sky",
-  "surface-card--lavender",
 ] as const;
 
 export default async function HomePage() {
@@ -138,7 +116,7 @@ export default async function HomePage() {
       <JsonLd data={buildFaqJsonLd(homepageFaqs)} />
 
       {/* 1. Hero banner */}
-      <section className="border-b border-border bg-paper">
+      <section className="hero-blush border-b border-border">
         <div className="container-main py-8 lg:py-12">
           <div className="feature-frame relative overflow-hidden px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
             <div className="decoration-hide-mobile pointer-events-none absolute right-8 top-6 opacity-70">
@@ -188,6 +166,10 @@ export default async function HomePage() {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="mt-8">
+            <FlowerPicker tutorials={tutorials} />
           </div>
         </div>
       </section>
@@ -278,6 +260,9 @@ export default async function HomePage() {
         </div>
       </Section>
 
+      {/* Simple Flower Drawing Ideas to Practice — above How to Draw a Flower Step by Step */}
+      <PracticeIdeasSection practiceIdeas={practiceIdeas} />
+
       {/* 4. How to Draw a Flower Step by Step */}
       <Section id="how-to-draw-a-flower-step-by-step">
         <div className="mx-auto mb-10 max-w-[760px] text-center">
@@ -338,42 +323,8 @@ export default async function HomePage() {
         tone="yellow"
       />
 
-      {/* 5. Simple Flower Drawing Ideas to Practice */}
-      <Section id="simple-flower-drawing-ideas-to-practice" tone="paper">
-        <div className="mx-auto mb-8 max-w-[760px]">
-          <div className="mb-2 flex items-center gap-3">
-            <h2 className="heading-section">Simple Flower Drawing Ideas to Practice</h2>
-            <span className="decoration-hide-mobile">
-              <FlowerDoodle className="h-10 w-10" />
-            </span>
-          </div>
-          <p className="mt-4">
-            Not every practice session needs a complicated subject. Short drawing exercises are
-            useful for improving line control, proportion, and confidence.
-          </p>
-          <p className="mt-3">Try these approachable ideas in your sketchbook:</p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {practiceIdeas.map((idea, index) => (
-            <article
-              key={idea.title}
-              className={`surface-card surface-card--hover relative p-5 ${ideaCardTones[index]}`}
-            >
-              {index % 3 === 0 ? (
-                <span className="decoration-hide-mobile pointer-events-none absolute right-3 top-3 opacity-60">
-                  <StarDoodle className="h-5 w-5" />
-                </span>
-              ) : null}
-              <h3 className="heading-card">{idea.title}</h3>
-              {idea.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="mt-3 text-muted">
-                  {paragraph}
-                </p>
-              ))}
-            </article>
-          ))}
-        </div>
-      </Section>
+      {/* 5. Skill level (mockup section) */}
+      <SkillLevelSection skillLevels={skillLevels} />
 
       {/* 6. Flower Drawing for Beginners */}
       <Section id="flower-drawing-for-beginners">
@@ -410,42 +361,109 @@ export default async function HomePage() {
       </Section>
 
       {/* 7. From Basic Shapes to a Beautiful Flower Drawing */}
-      <Section id="from-basic-shapes-to-a-beautiful-flower-drawing" tone="mint">
-        <div className="mx-auto mb-8 max-w-[760px] prose-exact">
-          <h2 className="heading-section">From Basic Shapes to a Beautiful Flower Drawing</h2>
-          <p>
-            A finished drawing may look detailed, but its structure is usually based on a small
-            group of simple forms.
-          </p>
-          <p>
-            The flower center may begin as a circle or oval. Petals are created with curved lines,
-            teardrop shapes, or pointed forms. Stems are built with parallel lines, while leaves
-            often start with a center guideline and an outer contour.
-          </p>
-          <p>
-            Our flowers simple drawing exercises are designed to help beginners understand petals,
-            centers, stems, and leaves through basic shapes.
-          </p>
-          <p>Pay attention to the following elements:</p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {shapeElements.map((element, index) => (
-            <article
-              key={element.title}
-              className={`surface-card surface-card--hover p-5 ${shapeCardTones[index]}`}
+      <Section
+        id="from-basic-shapes-to-a-beautiful-flower-drawing"
+        className="basic-shapes-band"
+      >
+        <div className="basic-shapes">
+          <div className="basic-shapes__intro prose-exact">
+            <h2 className="heading-section">
+              From Basic Shapes to a Beautiful Flower Drawing
+            </h2>
+            <svg
+              className="basic-shapes__underline"
+              viewBox="0 0 300 14"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
             >
-              <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-ink shadow-[var(--shadow-button)]">
-                <ShapeConceptIcon name={shapeIcons[index]} />
-              </div>
-              <h3 className="heading-card">{element.title}</h3>
-              <p className="mt-3 text-muted">{element.text}</p>
-            </article>
-          ))}
+              <path
+                d="M4 10 C 80 3, 210 3, 296 8"
+                fill="none"
+                stroke="#f56b7a"
+                strokeWidth="5"
+                strokeLinecap="round"
+              />
+            </svg>
+            <p>
+              A finished drawing may look detailed, but its structure is usually based on a small
+              group of simple forms.
+            </p>
+            <p>
+              The flower center may begin as a circle or oval. Petals are created with curved lines,
+              teardrop shapes, or pointed forms. Stems are built with parallel lines, while leaves
+              often start with a center guideline and an outer contour.
+            </p>
+            <p>
+              Our flowers simple drawing exercises are designed to help beginners understand petals,
+              centers, stems, and leaves through basic shapes.
+            </p>
+            <p className="basic-shapes__pay">Pay attention to the following elements:</p>
+          </div>
+
+          <div className="basic-shapes__mascot" aria-hidden="true">
+            <span className="basic-shapes__bubble">
+              Let&rsquo;s follow the path!
+              <span className="basic-shapes__bubble-heart">&#9829;</span>
+            </span>
+            <Image
+              src="/images/home/flower-mascot.svg"
+              alt=""
+              width={640}
+              height={604}
+              unoptimized
+              className="basic-shapes__mascot-img"
+            />
+          </div>
+
+          <div className="basic-shapes__path">
+            <svg
+              className="basic-shapes__vine"
+              viewBox="0 0 800 700"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M-72 168 C-10 96 58 56 132 42 C214 26 322 22 400 42 C478 62 590 64 668 42 C742 21 798 82 788 188 C779 282 736 348 668 392 C590 402 478 402 400 392 C322 382 214 382 132 392 C52 402 6 462 28 548 C48 628 128 668 214 650"
+                fill="none"
+                stroke="#8fbf7f"
+                strokeWidth="3"
+                strokeDasharray="1 11"
+                strokeLinecap="round"
+              />
+              <g fill="#9ccc8f">
+                <ellipse cx="252" cy="28" rx="9" ry="4.5" transform="rotate(-28 252 28)" />
+                <ellipse cx="548" cy="52" rx="9" ry="4.5" transform="rotate(24 548 52)" />
+                <ellipse cx="790" cy="238" rx="9" ry="4.5" transform="rotate(64 790 238)" />
+                <ellipse cx="522" cy="402" rx="9" ry="4.5" transform="rotate(-18 522 402)" />
+                <ellipse cx="34" cy="500" rx="9" ry="4.5" transform="rotate(48 34 500)" />
+              </g>
+            </svg>
+            <ol className="basic-shapes__stops">
+              {shapeElements.map((element, index) => (
+                <li
+                  key={element.title}
+                  className={`basic-shapes__stop basic-shapes__stop--${index + 1}`}
+                >
+                  <span className="basic-shapes__icon" aria-hidden="true">
+                    <ShapeConceptIcon name={shapeIcons[index]} />
+                    <span className="basic-shapes__number">{index + 1}</span>
+                  </span>
+                  <article className="basic-shapes__card">
+                    <h3 className="heading-card">{element.title}</h3>
+                    <p>{element.text}</p>
+                  </article>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <p className="basic-shapes__closing">
+            These basic drawing ideas can be used in simple sketches, floral illustrations,
+            greeting-card designs, worksheets, and more detailed pencil artwork.
+          </p>
         </div>
-        <p className="mx-auto mt-8 max-w-[760px] text-muted">
-          These basic drawing ideas can be used in simple sketches, floral illustrations,
-          greeting-card designs, worksheets, and more detailed pencil artwork.
-        </p>
       </Section>
 
       {/* 8. Sketching Flowers with Pencil */}
@@ -547,48 +565,19 @@ export default async function HomePage() {
         tone="mint"
       />
 
-      {/* 10. Skill levels */}
-      <Section id="find-a-flower-drawing-that-matches-your-skill-level">
-        <div className="mx-auto mb-8 max-w-[760px]">
-          <h2 className="heading-section">Find a Flower Drawing That Matches Your Skill Level</h2>
-          <p className="mt-4">
-            Choose a simple floral drawing that matches your current skill level and the amount of
-            detail you want to practice.
-          </p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {skillLevels.map((level, index) => (
-            <article
-              key={level.title}
-              className={`surface-card surface-card--hover p-5 ${skillCardTones[index]}`}
-            >
-              <h3 className="heading-card">{level.title}</h3>
-              <p className="mt-3 text-muted">{level.text}</p>
-            </article>
-          ))}
-        </div>
-        <p className="mx-auto mt-8 max-w-[760px] text-muted">
-          You can repeat an easy tutorial several times before moving to the next level. Improvement
-          often comes from practicing familiar shapes rather than constantly choosing a new subject.
-        </p>
-      </Section>
-
       {/* 11. Drawing tips */}
-      <Section id="tips-for-better-drawing-of-flower" tone="paper">
-        <div className="mx-auto max-w-[760px]">
-          <div className="surface-card surface-card--yellow border border-yellow p-6 sm:p-8">
-            <h2 className="heading-section">Tips for Better Drawing of Flower</h2>
-            <ul className="checklist mt-4">
-              {drawingTips.map((tip) => (
-                <li key={tip}>{tip}</li>
-              ))}
-            </ul>
-            <p className="mt-4 text-muted">
-              The goal is not to produce a perfect picture on the first attempt. Each sketch helps
-              you become more comfortable with lines, shapes, observation, and proportion.
-            </p>
-          </div>
-        </div>
+      <Section id="tips-for-better-drawing-of-flower" className="drawing-tips-band">
+        <DrawingTips
+          title="Tips for Better Drawing of Flower"
+          highlightWord="Flower"
+          illustrationSrc="/images/flower-drawing/daisy-drawing/daisy-drawing-coloured.svg"
+          illustrationAlt="coloured daisy flower drawing"
+          tips={[...drawingTips]}
+          closing={[
+            "The goal is not to produce a perfect picture on the first attempt. Each sketch helps you become more comfortable with lines, shapes, observation, and proportion.",
+          ]}
+          storageKey="home:tips-for-better-drawing-of-flower"
+        />
       </Section>
 
       {/* 12. Explore More Easy Flowers Drawing Ideas */}

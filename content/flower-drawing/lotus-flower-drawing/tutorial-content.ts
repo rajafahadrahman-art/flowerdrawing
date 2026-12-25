@@ -23,7 +23,7 @@ export const lotusWhyBullets = [
 ] as const;
 
 export const lotusInfo = {
-  difficulty: "Beginner",
+  difficulty: "Intermediate",
   estimatedTime: "Around 10 to 15 minutes",
   numberOfSteps: "8",
   drawingStyle: "Pencil line drawing with optional light shading or colour",

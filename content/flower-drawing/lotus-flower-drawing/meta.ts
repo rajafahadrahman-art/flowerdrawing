@@ -9,7 +9,7 @@ export const meta: TutorialMeta = {
     "Learn lotus flower drawing step by step with easy beginner instructions, pencil tips, outline ideas, colouring guidance, and a printable worksheet.",
   excerpt:
     "A lotus flower drawing is one of the most peaceful and elegant flower sketches for beginners. The petals are layered, symmetrical, and easy to build one step at a time, which makes this tutorial ideal for children, students, and anyone learning flower art at home.",
-  difficulty: "Beginner",
+  difficulty: "Intermediate",
   estimatedTime: "Around 10 to 15 minutes",
   stepCount: 8,
   featuredImage:

@@ -146,6 +146,10 @@ export const homepageTocItems = [
     label: "Explore Easy Flower Drawing Tutorial",
   },
   {
+    id: "simple-flower-drawing-ideas-to-practice",
+    label: "Simple Flower Drawing Ideas to Practice",
+  },
+  {
     id: "how-to-draw-a-flower-step-by-step",
     label: "How to Draw a Flower Step by Step",
   },
@@ -154,8 +158,8 @@ export const homepageTocItems = [
     label: "Shop Flower Drawing Supplies",
   },
   {
-    id: "simple-flower-drawing-ideas-to-practice",
-    label: "Simple Flower Drawing Ideas to Practice",
+    id: "find-a-flower-drawing-that-matches-your-skill-level",
+    label: "Find a Flower Drawing That Matches Your Skill Level",
   },
   {
     id: "flower-drawing-for-beginners",
@@ -172,10 +176,6 @@ export const homepageTocItems = [
   {
     id: "worksheets",
     label: "Download Worksheets for Practice",
-  },
-  {
-    id: "find-a-flower-drawing-that-matches-your-skill-level",
-    label: "Find a Flower Drawing That Matches Your Skill Level",
   },
   {
     id: "tips-for-better-drawing-of-flower",
@@ -297,15 +297,15 @@ export const worksheetIncludes = [
 
 export const skillLevels = [
   {
-    title: "Easy",
+    title: "Beginner",
     text: "Each flower step by step drawing uses clear outlines and a short sequence that beginners can follow at their own pace.",
   },
   {
-    title: "Beginner",
-    text: "Beginner tutorials introduce overlapping petals, leaves, stems, and light details while keeping the process manageable.",
+    title: "Intermediate",
+    text: "Intermediate tutorials introduce overlapping petals, leaves, stems, and light details while keeping the process manageable.",
   },
   {
-    title: "Intermediate",
+    title: "Expert",
     text: "These drawings may include more petals, angled views, layered forms, pencil shading, or a complete flower plant.",
   },
 ] as const;

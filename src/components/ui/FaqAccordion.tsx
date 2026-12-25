@@ -45,7 +45,7 @@ export function FaqAccordion({ items, idPrefix = "faq" }: FaqAccordionProps) {
               <button
                 id={buttonId}
                 type="button"
-                className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold"
+                className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left heading-card"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
