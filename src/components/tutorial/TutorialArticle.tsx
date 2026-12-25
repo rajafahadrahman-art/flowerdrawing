@@ -6,6 +6,7 @@ import { PaperTape } from "@/components/decorations/PaperTape";
 import { PencilStroke } from "@/components/decorations/PencilStroke";
 import { TableOfContents } from "@/components/tutorial/TableOfContents";
 import { DrawingTips } from "@/components/tutorial/DrawingTips";
+import { OutlineStyles } from "@/components/tutorial/OutlineStyles";
 import { StepPlayer } from "@/components/tutorial/StepPlayer";
 import { Breadcrumbs } from "@/components/tutorials/Breadcrumbs";
 import { TutorialCard } from "@/components/tutorials/TutorialCard";
@@ -28,6 +29,7 @@ import type {
   TutorialBody,
   TutorialProseSection,
   TutorialSectionTone,
+  TutorialStepImage,
 } from "@/lib/tutorials/body-types";
 import type { TutorialMeta } from "@/lib/tutorials/types";
 
@@ -136,10 +138,15 @@ function ProseSectionBlock({
   section,
   index,
   slug,
+  outlineImages,
 }: {
   section: TutorialProseSection;
   index: number;
   slug: string;
+  outlineImages?: {
+    minimal?: TutorialStepImage;
+    detailed?: TutorialStepImage;
+  };
 }) {
   const cardTone =
     section.cardVariant === "mistake"
@@ -152,6 +159,21 @@ function ProseSectionBlock({
     : index % 2 === 0
       ? "surface"
       : "default";
+
+  const isOutlineStyles =
+    section.cardVariant === "outline" && section.cards?.length === 2;
+  if (isOutlineStyles) {
+    return (
+      <Section id={section.id} className="outline-styles-band">
+        <OutlineStyles
+          section={section}
+          flowerName={flowerNameBySlug[slug] ?? "Flower"}
+          minimalImage={outlineImages?.minimal}
+          detailedImage={outlineImages?.detailed}
+        />
+      </Section>
+    );
+  }
 
   const isTipsSection = /tips/i.test(section.title) && !section.cards;
   if (isTipsSection) {
@@ -276,6 +298,13 @@ export function TutorialArticle({
 }: TutorialArticleProps) {
   const affiliate = productsForTutorial(meta.slug);
   const midStepIndex = Math.ceil(body.steps.items.length / 2);
+  const cleanOutlineStep =
+    body.steps.items.find((step) => /clean.*outline/i.test(step.title)) ??
+    body.steps.items[body.steps.items.length - 2];
+  const outlineImages = {
+    minimal: cleanOutlineStep?.image,
+    detailed: body.steps.items[body.steps.items.length - 1]?.image,
+  };
 
   const renderStep = (
     step: (typeof body.steps.items)[number],
@@ -398,7 +427,7 @@ export function TutorialArticle({
       </Section>
 
       {body.preInfoSections?.map((section, index) => (
-        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} />
+        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} outlineImages={outlineImages} />
       ))}
 
       <Section id={body.info.id} tone="paper">
@@ -470,7 +499,7 @@ export function TutorialArticle({
       />
 
       {body.preStepSections?.map((section, index) => (
-        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} />
+        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} outlineImages={outlineImages} />
       ))}
 
       <Section id={body.steps.id}>
@@ -521,7 +550,7 @@ export function TutorialArticle({
       </Section>
 
       {body.sections.map((section, index) => (
-        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} />
+        <ProseSectionBlock key={section.id} section={section} index={index} slug={meta.slug} outlineImages={outlineImages} />
       ))}
 
       <AffiliateProducts
