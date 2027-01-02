@@ -49,7 +49,7 @@ export default async function FlowerDrawingArchivePage() {
           ]}
         />
         <div className="mx-auto mb-10 max-w-[760px]">
-          <h1 className="heading-display">Easy Flower Drawing Tutorials</h1>
+          <h1 className="heading-display heading-accent">Easy Flower Drawing Tutorials</h1>
           <p className="mt-4 lead">
             Browse our growing collection of individual flower tutorials. Each post focuses on one
             flower and includes a finished reference, visual drawing steps, simple instructions,
